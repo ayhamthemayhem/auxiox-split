@@ -1,0 +1,104 @@
+# Push a version tag (scripts/bump-version.sh, then `git tag -a vX.Y.Z -m "<notes>"`, then
+# `git push --follow-tags`) and this builds StemForge for Apple Silicon, signs the update and
+# publishes a GitHub release with the DMG, the update archive and latest.json. Installed apps
+# find it at releases/latest/download/latest.json on their next launch.
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   TAURI_SIGNING_PRIVATE_KEY           contents of ~/.tauri/stemforge-updater.key
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  contents of ~/.tauri/stemforge-updater.password
+# Optional, once there is a Developer ID certificate: see scripts/build-macos.sh.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-arm64:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      TAG: ${{ github.ref_name }}
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Tag matches the app version
+        run: |
+          version="$(sed -nE 's/^ *"version": *"([^"]+)".*/\1/p' src-tauri/tauri.conf.json | head -1)"
+          if [[ "v$version" != "$TAG" ]]; then
+            echo "::error::tag $TAG doesn't match version $version in tauri.conf.json (run scripts/bump-version.sh)"
+            exit 1
+          fi
+          # Release notes come from the annotated tag's message; they appear in the update prompt.
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          git tag -l --format='%(contents)' "$TAG" | sed -e '/-----BEGIN PGP SIGNATURE-----/,$d' > "$RUNNER_TEMP/notes.md"
+          [[ -s "$RUNNER_TEMP/notes.md" ]] || echo "StemForge $version" > "$RUNNER_TEMP/notes.md"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: corepack enable && corepack pnpm --version
+
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --target aarch64-apple-darwin
+          rustup default stable
+          rustc --version
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: src-tauri
+
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: FFmpeg cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            src-tauri/binaries/ffmpeg-aarch64-apple-darwin
+            licenses/FFmpeg.md
+          key: ffmpeg-${{ runner.os }}-${{ hashFiles('scripts/build-ffmpeg-macos.sh') }}
+
+      # The smoke test separates with two real models (about 1 GB); keep them between releases.
+      - name: Model cache for the smoke test
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/Library/Application Support/StemForge/models
+          key: smoke-models-${{ hashFiles('engine/presets.yaml') }}
+          restore-keys: smoke-models-
+
+      - run: corepack pnpm install --frozen-lockfile
+
+      - name: Build, smoke-test, sign
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          STEMFORGE_RELEASE_NOTES_FILE: ${{ runner.temp }}/notes.md
+        run: |
+          [[ -n "$TAURI_SIGNING_PRIVATE_KEY" ]] || { echo "::error::add the TAURI_SIGNING_PRIVATE_KEY secret"; exit 1; }
+          scripts/build-macos.sh
+          test -s release/latest.json
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A version like 0.2.0-beta.1 is published as a pre-release, which releases/latest skips.
+          flags=(--title "StemForge $VERSION")
+          [[ "$VERSION" == *-* ]] && flags+=(--prerelease)
+          gh release create "$TAG" "${flags[@]}" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "release/StemForge_${VERSION}_aarch64.dmg" \
+            "release/StemForge_${VERSION}_aarch64.app.tar.gz" \
+            "release/StemForge_${VERSION}_aarch64.app.tar.gz.sig" \
+            release/latest.json

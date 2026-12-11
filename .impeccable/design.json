@@ -1,0 +1,1178 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T15:11:11+00:00",
+  "title": "Design System: StemForge",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Blackened / Planished Steel (light)",
+        "canonical": "oklch(0.955 0.005 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 250)",
+          "oklch(0.26 0.003 250)",
+          "oklch(0.37 0.004 250)",
+          "oklch(0.48 0.005 250)",
+          "oklch(0.60 0.005 250)",
+          "oklch(0.72 0.005 250)",
+          "oklch(0.84 0.003 250)",
+          "oklch(0.95 0.001 250)"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Blackened / Planished Steel (dark)",
+        "canonical": "oklch(0.178 0.014 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 258)",
+          "oklch(0.26 0.007 258)",
+          "oklch(0.37 0.012 258)",
+          "oklch(0.48 0.014 258)",
+          "oklch(0.60 0.014 258)",
+          "oklch(0.72 0.013 258)",
+          "oklch(0.84 0.007 258)",
+          "oklch(0.95 0.002 258)"
+        ]
+      },
+      "ground-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Well (light)",
+        "canonical": "oklch(0.928 0.007 252)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 252)",
+          "oklch(0.26 0.004 252)",
+          "oklch(0.37 0.006 252)",
+          "oklch(0.48 0.007 252)",
+          "oklch(0.60 0.007 252)",
+          "oklch(0.72 0.007 252)",
+          "oklch(0.84 0.004 252)",
+          "oklch(0.95 0.001 252)"
+        ]
+      },
+      "ground-sunk-dark": {
+        "role": "neutral",
+        "displayName": "Sunk Well (dark)",
+        "canonical": "oklch(0.152 0.013 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 258)",
+          "oklch(0.26 0.007 258)",
+          "oklch(0.37 0.011 258)",
+          "oklch(0.48 0.013 258)",
+          "oklch(0.60 0.013 258)",
+          "oklch(0.72 0.012 258)",
+          "oklch(0.84 0.007 258)",
+          "oklch(0.95 0.002 258)"
+        ]
+      },
+      "lane": {
+        "role": "neutral",
+        "displayName": "Lane (light)",
+        "canonical": "oklch(0.972 0.006 248)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 248)",
+          "oklch(0.26 0.003 248)",
+          "oklch(0.37 0.005 248)",
+          "oklch(0.48 0.006 248)",
+          "oklch(0.60 0.006 248)",
+          "oklch(0.72 0.006 248)",
+          "oklch(0.84 0.003 248)",
+          "oklch(0.95 0.001 248)"
+        ]
+      },
+      "lane-dark": {
+        "role": "neutral",
+        "displayName": "Lane (dark)",
+        "canonical": "oklch(0.152 0.013 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 258)",
+          "oklch(0.26 0.007 258)",
+          "oklch(0.37 0.011 258)",
+          "oklch(0.48 0.013 258)",
+          "oklch(0.60 0.013 258)",
+          "oklch(0.72 0.012 258)",
+          "oklch(0.84 0.007 258)",
+          "oklch(0.95 0.002 258)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel (light)",
+        "canonical": "oklch(0.988 0.003 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 250)",
+          "oklch(0.26 0.002 250)",
+          "oklch(0.37 0.002 250)",
+          "oklch(0.48 0.003 250)",
+          "oklch(0.60 0.003 250)",
+          "oklch(0.72 0.003 250)",
+          "oklch(0.84 0.002 250)",
+          "oklch(0.95 0.001 250)"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Panel (dark)",
+        "canonical": "oklch(0.208 0.016 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 258)",
+          "oklch(0.26 0.008 258)",
+          "oklch(0.37 0.013 258)",
+          "oklch(0.48 0.016 258)",
+          "oklch(0.60 0.016 258)",
+          "oklch(0.72 0.015 258)",
+          "oklch(0.84 0.009 258)",
+          "oklch(0.95 0.003 258)"
+        ]
+      },
+      "panel-2": {
+        "role": "neutral",
+        "displayName": "Panel Raised (light)",
+        "canonical": "oklch(0.945 0.006 252)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 252)",
+          "oklch(0.26 0.003 252)",
+          "oklch(0.37 0.005 252)",
+          "oklch(0.48 0.006 252)",
+          "oklch(0.60 0.006 252)",
+          "oklch(0.72 0.006 252)",
+          "oklch(0.84 0.003 252)",
+          "oklch(0.95 0.001 252)"
+        ]
+      },
+      "panel-2-dark": {
+        "role": "neutral",
+        "displayName": "Panel Raised (dark)",
+        "canonical": "oklch(0.24 0.018 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 258)",
+          "oklch(0.26 0.009 258)",
+          "oklch(0.37 0.015 258)",
+          "oklch(0.48 0.018 258)",
+          "oklch(0.60 0.018 258)",
+          "oklch(0.72 0.017 258)",
+          "oklch(0.84 0.010 258)",
+          "oklch(0.95 0.003 258)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline (light)",
+        "canonical": "oklch(0.872 0.009 252)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 252)",
+          "oklch(0.26 0.005 252)",
+          "oklch(0.37 0.007 252)",
+          "oklch(0.48 0.009 252)",
+          "oklch(0.60 0.009 252)",
+          "oklch(0.72 0.008 252)",
+          "oklch(0.84 0.005 252)",
+          "oklch(0.95 0.002 252)"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "oklch(0.292 0.018 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 258)",
+          "oklch(0.26 0.009 258)",
+          "oklch(0.37 0.015 258)",
+          "oklch(0.48 0.018 258)",
+          "oklch(0.60 0.018 258)",
+          "oklch(0.72 0.017 258)",
+          "oklch(0.84 0.010 258)",
+          "oklch(0.95 0.003 258)"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (light)",
+        "canonical": "oklch(0.78 0.013 254)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 254)",
+          "oklch(0.26 0.007 254)",
+          "oklch(0.37 0.011 254)",
+          "oklch(0.48 0.013 254)",
+          "oklch(0.60 0.013 254)",
+          "oklch(0.72 0.012 254)",
+          "oklch(0.84 0.007 254)",
+          "oklch(0.95 0.002 254)"
+        ]
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (dark)",
+        "canonical": "oklch(0.37 0.02 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 258)",
+          "oklch(0.26 0.010 258)",
+          "oklch(0.37 0.017 258)",
+          "oklch(0.48 0.020 258)",
+          "oklch(0.60 0.020 258)",
+          "oklch(0.72 0.019 258)",
+          "oklch(0.84 0.011 258)",
+          "oklch(0.95 0.003 258)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink (light)",
+        "canonical": "oklch(0.225 0.02 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 258)",
+          "oklch(0.26 0.010 258)",
+          "oklch(0.37 0.017 258)",
+          "oklch(0.48 0.020 258)",
+          "oklch(0.60 0.020 258)",
+          "oklch(0.72 0.019 258)",
+          "oklch(0.84 0.011 258)",
+          "oklch(0.95 0.003 258)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "oklch(0.945 0.006 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.001 250)",
+          "oklch(0.26 0.003 250)",
+          "oklch(0.37 0.005 250)",
+          "oklch(0.48 0.006 250)",
+          "oklch(0.60 0.006 250)",
+          "oklch(0.72 0.006 250)",
+          "oklch(0.84 0.003 250)",
+          "oklch(0.95 0.001 250)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink Muted (light)",
+        "canonical": "oklch(0.4 0.02 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 258)",
+          "oklch(0.26 0.010 258)",
+          "oklch(0.37 0.017 258)",
+          "oklch(0.48 0.020 258)",
+          "oklch(0.60 0.020 258)",
+          "oklch(0.72 0.019 258)",
+          "oklch(0.84 0.011 258)",
+          "oklch(0.95 0.003 258)"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Ink Muted (dark)",
+        "canonical": "oklch(0.78 0.014 252)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 252)",
+          "oklch(0.26 0.007 252)",
+          "oklch(0.37 0.012 252)",
+          "oklch(0.48 0.014 252)",
+          "oklch(0.60 0.014 252)",
+          "oklch(0.72 0.013 252)",
+          "oklch(0.84 0.007 252)",
+          "oklch(0.95 0.002 252)"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Faint (light)",
+        "canonical": "oklch(0.47 0.018 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 258)",
+          "oklch(0.26 0.009 258)",
+          "oklch(0.37 0.015 258)",
+          "oklch(0.48 0.018 258)",
+          "oklch(0.60 0.018 258)",
+          "oklch(0.72 0.017 258)",
+          "oklch(0.84 0.010 258)",
+          "oklch(0.95 0.003 258)"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Ink Faint (dark)",
+        "canonical": "oklch(0.665 0.016 254)",
+        "tonalRamp": [
+          "oklch(0.15 0.003 254)",
+          "oklch(0.26 0.008 254)",
+          "oklch(0.37 0.013 254)",
+          "oklch(0.48 0.016 254)",
+          "oklch(0.60 0.016 254)",
+          "oklch(0.72 0.015 254)",
+          "oklch(0.84 0.009 254)",
+          "oklch(0.95 0.003 254)"
+        ]
+      },
+      "rail": {
+        "role": "secondary",
+        "displayName": "Gun Blue (light)",
+        "canonical": "oklch(0.3 0.064 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.013 260)",
+          "oklch(0.26 0.033 260)",
+          "oklch(0.37 0.053 260)",
+          "oklch(0.48 0.064 260)",
+          "oklch(0.60 0.064 260)",
+          "oklch(0.72 0.060 260)",
+          "oklch(0.84 0.034 260)",
+          "oklch(0.95 0.011 260)"
+        ]
+      },
+      "rail-dark": {
+        "role": "secondary",
+        "displayName": "Gun Blue (dark)",
+        "canonical": "oklch(0.262 0.058 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 260)",
+          "oklch(0.26 0.030 260)",
+          "oklch(0.37 0.048 260)",
+          "oklch(0.48 0.058 260)",
+          "oklch(0.60 0.058 260)",
+          "oklch(0.72 0.054 260)",
+          "oklch(0.84 0.031 260)",
+          "oklch(0.95 0.010 260)"
+        ]
+      },
+      "rail-2": {
+        "role": "secondary",
+        "displayName": "Gun Blue Raised (light)",
+        "canonical": "oklch(0.355 0.07 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 260)",
+          "oklch(0.26 0.036 260)",
+          "oklch(0.37 0.058 260)",
+          "oklch(0.48 0.070 260)",
+          "oklch(0.60 0.070 260)",
+          "oklch(0.72 0.065 260)",
+          "oklch(0.84 0.037 260)",
+          "oklch(0.95 0.012 260)"
+        ]
+      },
+      "rail-2-dark": {
+        "role": "secondary",
+        "displayName": "Gun Blue Raised (dark)",
+        "canonical": "oklch(0.32 0.068 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.014 260)",
+          "oklch(0.26 0.035 260)",
+          "oklch(0.37 0.056 260)",
+          "oklch(0.48 0.068 260)",
+          "oklch(0.60 0.068 260)",
+          "oklch(0.72 0.063 260)",
+          "oklch(0.84 0.036 260)",
+          "oklch(0.95 0.011 260)"
+        ]
+      },
+      "rail-ink": {
+        "role": "secondary",
+        "displayName": "Rail Ink (light)",
+        "canonical": "oklch(0.965 0.008 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 250)",
+          "oklch(0.26 0.004 250)",
+          "oklch(0.37 0.007 250)",
+          "oklch(0.48 0.008 250)",
+          "oklch(0.60 0.008 250)",
+          "oklch(0.72 0.007 250)",
+          "oklch(0.84 0.004 250)",
+          "oklch(0.95 0.001 250)"
+        ]
+      },
+      "rail-ink-dark": {
+        "role": "secondary",
+        "displayName": "Rail Ink (dark)",
+        "canonical": "oklch(0.955 0.01 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 250)",
+          "oklch(0.26 0.005 250)",
+          "oklch(0.37 0.008 250)",
+          "oklch(0.48 0.010 250)",
+          "oklch(0.60 0.010 250)",
+          "oklch(0.72 0.009 250)",
+          "oklch(0.84 0.005 250)",
+          "oklch(0.95 0.002 250)"
+        ]
+      },
+      "rail-ink-2": {
+        "role": "secondary",
+        "displayName": "Rail Ink Muted (light)",
+        "canonical": "oklch(0.83 0.03 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 255)",
+          "oklch(0.26 0.015 255)",
+          "oklch(0.37 0.025 255)",
+          "oklch(0.48 0.030 255)",
+          "oklch(0.60 0.030 255)",
+          "oklch(0.72 0.028 255)",
+          "oklch(0.84 0.016 255)",
+          "oklch(0.95 0.005 255)"
+        ]
+      },
+      "rail-ink-2-dark": {
+        "role": "secondary",
+        "displayName": "Rail Ink Muted (dark)",
+        "canonical": "oklch(0.8 0.03 255)",
+        "tonalRamp": [
+          "oklch(0.15 0.006 255)",
+          "oklch(0.26 0.015 255)",
+          "oklch(0.37 0.025 255)",
+          "oklch(0.48 0.030 255)",
+          "oklch(0.60 0.030 255)",
+          "oklch(0.72 0.028 255)",
+          "oklch(0.84 0.016 255)",
+          "oklch(0.95 0.005 255)"
+        ]
+      },
+      "straw": {
+        "role": "primary",
+        "displayName": "Temper Straw (light)",
+        "canonical": "oklch(0.84 0.11 86)",
+        "tonalRamp": [
+          "oklch(0.15 0.022 86)",
+          "oklch(0.26 0.057 86)",
+          "oklch(0.37 0.091 86)",
+          "oklch(0.48 0.110 86)",
+          "oklch(0.60 0.110 86)",
+          "oklch(0.72 0.103 86)",
+          "oklch(0.84 0.059 86)",
+          "oklch(0.95 0.018 86)"
+        ]
+      },
+      "straw-dark": {
+        "role": "primary",
+        "displayName": "Temper Straw (dark)",
+        "canonical": "oklch(0.885 0.088 92)",
+        "tonalRamp": [
+          "oklch(0.15 0.018 92)",
+          "oklch(0.26 0.045 92)",
+          "oklch(0.37 0.073 92)",
+          "oklch(0.48 0.088 92)",
+          "oklch(0.60 0.088 92)",
+          "oklch(0.72 0.082 92)",
+          "oklch(0.84 0.047 92)",
+          "oklch(0.95 0.015 92)"
+        ]
+      },
+      "straw-hover": {
+        "role": "primary",
+        "displayName": "Straw Hover (light)",
+        "canonical": "oklch(0.8 0.12 84)",
+        "tonalRamp": [
+          "oklch(0.15 0.024 84)",
+          "oklch(0.26 0.062 84)",
+          "oklch(0.37 0.099 84)",
+          "oklch(0.48 0.120 84)",
+          "oklch(0.60 0.120 84)",
+          "oklch(0.72 0.112 84)",
+          "oklch(0.84 0.064 84)",
+          "oklch(0.95 0.020 84)"
+        ]
+      },
+      "straw-hover-dark": {
+        "role": "primary",
+        "displayName": "Straw Hover (dark)",
+        "canonical": "oklch(0.925 0.075 94)",
+        "tonalRamp": [
+          "oklch(0.15 0.015 94)",
+          "oklch(0.26 0.039 94)",
+          "oklch(0.37 0.062 94)",
+          "oklch(0.48 0.075 94)",
+          "oklch(0.60 0.075 94)",
+          "oklch(0.72 0.070 94)",
+          "oklch(0.84 0.040 94)",
+          "oklch(0.95 0.013 94)"
+        ]
+      },
+      "straw-edge": {
+        "role": "primary",
+        "displayName": "Straw Edge (light)",
+        "canonical": "oklch(0.68 0.11 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.022 80)",
+          "oklch(0.26 0.057 80)",
+          "oklch(0.37 0.091 80)",
+          "oklch(0.48 0.110 80)",
+          "oklch(0.60 0.110 80)",
+          "oklch(0.72 0.103 80)",
+          "oklch(0.84 0.059 80)",
+          "oklch(0.95 0.018 80)"
+        ]
+      },
+      "straw-edge-dark": {
+        "role": "primary",
+        "displayName": "Straw Edge (dark)",
+        "canonical": "oklch(0.885 0.088 92)",
+        "tonalRamp": [
+          "oklch(0.15 0.018 92)",
+          "oklch(0.26 0.045 92)",
+          "oklch(0.37 0.073 92)",
+          "oklch(0.48 0.088 92)",
+          "oklch(0.60 0.088 92)",
+          "oklch(0.72 0.082 92)",
+          "oklch(0.84 0.047 92)",
+          "oklch(0.95 0.015 92)"
+        ]
+      },
+      "straw-ink": {
+        "role": "primary",
+        "displayName": "Straw Ink (light)",
+        "canonical": "oklch(0.24 0.04 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 75)",
+          "oklch(0.26 0.021 75)",
+          "oklch(0.37 0.033 75)",
+          "oklch(0.48 0.040 75)",
+          "oklch(0.60 0.040 75)",
+          "oklch(0.72 0.037 75)",
+          "oklch(0.84 0.021 75)",
+          "oklch(0.95 0.007 75)"
+        ]
+      },
+      "straw-ink-dark": {
+        "role": "primary",
+        "displayName": "Straw Ink (dark)",
+        "canonical": "oklch(0.22 0.035 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.007 80)",
+          "oklch(0.26 0.018 80)",
+          "oklch(0.37 0.029 80)",
+          "oklch(0.48 0.035 80)",
+          "oklch(0.60 0.035 80)",
+          "oklch(0.72 0.033 80)",
+          "oklch(0.84 0.019 80)",
+          "oklch(0.95 0.006 80)"
+        ]
+      },
+      "straw-text": {
+        "role": "primary",
+        "displayName": "Straw Text (light)",
+        "canonical": "oklch(0.5 0.1 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.020 75)",
+          "oklch(0.26 0.051 75)",
+          "oklch(0.37 0.083 75)",
+          "oklch(0.48 0.100 75)",
+          "oklch(0.60 0.100 75)",
+          "oklch(0.72 0.093 75)",
+          "oklch(0.84 0.053 75)",
+          "oklch(0.95 0.017 75)"
+        ]
+      },
+      "straw-text-dark": {
+        "role": "primary",
+        "displayName": "Straw Text (dark)",
+        "canonical": "oklch(0.885 0.088 92)",
+        "tonalRamp": [
+          "oklch(0.15 0.018 92)",
+          "oklch(0.26 0.045 92)",
+          "oklch(0.37 0.073 92)",
+          "oklch(0.48 0.088 92)",
+          "oklch(0.60 0.088 92)",
+          "oklch(0.72 0.082 92)",
+          "oklch(0.84 0.047 92)",
+          "oklch(0.95 0.015 92)"
+        ]
+      },
+      "straw-tint": {
+        "role": "primary",
+        "displayName": "Straw Tint (light)",
+        "canonical": "oklch(0.84 0.11 86 / 0.16)",
+        "tonalRamp": [
+          "oklch(0.15 0.022 86)",
+          "oklch(0.26 0.057 86)",
+          "oklch(0.37 0.091 86)",
+          "oklch(0.48 0.110 86)",
+          "oklch(0.60 0.110 86)",
+          "oklch(0.72 0.103 86)",
+          "oklch(0.84 0.059 86)",
+          "oklch(0.95 0.018 86)"
+        ]
+      },
+      "straw-tint-dark": {
+        "role": "primary",
+        "displayName": "Straw Tint (dark)",
+        "canonical": "oklch(0.232 0.02 258)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 258)",
+          "oklch(0.26 0.010 258)",
+          "oklch(0.37 0.017 258)",
+          "oklch(0.48 0.020 258)",
+          "oklch(0.60 0.020 258)",
+          "oklch(0.72 0.019 258)",
+          "oklch(0.84 0.011 258)",
+          "oklch(0.95 0.003 258)"
+        ]
+      },
+      "heat": {
+        "role": "primary",
+        "displayName": "Heat (light)",
+        "canonical": "oklch(0.7 0.135 78)",
+        "tonalRamp": [
+          "oklch(0.15 0.027 78)",
+          "oklch(0.26 0.069 78)",
+          "oklch(0.37 0.112 78)",
+          "oklch(0.48 0.135 78)",
+          "oklch(0.60 0.135 78)",
+          "oklch(0.72 0.126 78)",
+          "oklch(0.84 0.072 78)",
+          "oklch(0.95 0.023 78)"
+        ]
+      },
+      "heat-dark": {
+        "role": "primary",
+        "displayName": "Heat (dark)",
+        "canonical": "oklch(0.885 0.088 92)",
+        "tonalRamp": [
+          "oklch(0.15 0.018 92)",
+          "oklch(0.26 0.045 92)",
+          "oklch(0.37 0.073 92)",
+          "oklch(0.48 0.088 92)",
+          "oklch(0.60 0.088 92)",
+          "oklch(0.72 0.082 92)",
+          "oklch(0.84 0.047 92)",
+          "oklch(0.95 0.015 92)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus (light)",
+        "canonical": "oklch(0.56 0.12 75)",
+        "tonalRamp": [
+          "oklch(0.15 0.024 75)",
+          "oklch(0.26 0.062 75)",
+          "oklch(0.37 0.099 75)",
+          "oklch(0.48 0.120 75)",
+          "oklch(0.60 0.120 75)",
+          "oklch(0.72 0.112 75)",
+          "oklch(0.84 0.064 75)",
+          "oklch(0.95 0.020 75)"
+        ]
+      },
+      "focus-dark": {
+        "role": "primary",
+        "displayName": "Focus (dark)",
+        "canonical": "oklch(0.885 0.088 92)",
+        "tonalRamp": [
+          "oklch(0.15 0.018 92)",
+          "oklch(0.26 0.045 92)",
+          "oklch(0.37 0.073 92)",
+          "oklch(0.48 0.088 92)",
+          "oklch(0.60 0.088 92)",
+          "oklch(0.72 0.082 92)",
+          "oklch(0.84 0.047 92)",
+          "oklch(0.95 0.015 92)"
+        ]
+      },
+      "ok": {
+        "role": "status",
+        "displayName": "Ready Green (light)",
+        "canonical": "oklch(0.55 0.13 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.026 155)",
+          "oklch(0.26 0.067 155)",
+          "oklch(0.37 0.108 155)",
+          "oklch(0.48 0.130 155)",
+          "oklch(0.60 0.130 155)",
+          "oklch(0.72 0.121 155)",
+          "oklch(0.84 0.069 155)",
+          "oklch(0.95 0.022 155)"
+        ]
+      },
+      "ok-dark": {
+        "role": "status",
+        "displayName": "Ready Green (dark)",
+        "canonical": "oklch(0.8 0.12 155)",
+        "tonalRamp": [
+          "oklch(0.15 0.024 155)",
+          "oklch(0.26 0.062 155)",
+          "oklch(0.37 0.099 155)",
+          "oklch(0.48 0.120 155)",
+          "oklch(0.60 0.120 155)",
+          "oklch(0.72 0.112 155)",
+          "oklch(0.84 0.064 155)",
+          "oklch(0.95 0.020 155)"
+        ]
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger (light)",
+        "canonical": "oklch(0.56 0.19 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.038 27)",
+          "oklch(0.26 0.098 27)",
+          "oklch(0.37 0.157 27)",
+          "oklch(0.48 0.190 27)",
+          "oklch(0.60 0.190 27)",
+          "oklch(0.72 0.177 27)",
+          "oklch(0.84 0.101 27)",
+          "oklch(0.95 0.032 27)"
+        ]
+      },
+      "danger-dark": {
+        "role": "status",
+        "displayName": "Danger (dark)",
+        "canonical": "oklch(0.68 0.17 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.034 27)",
+          "oklch(0.26 0.087 27)",
+          "oklch(0.37 0.141 27)",
+          "oklch(0.48 0.170 27)",
+          "oklch(0.60 0.170 27)",
+          "oklch(0.72 0.159 27)",
+          "oklch(0.84 0.091 27)",
+          "oklch(0.95 0.028 27)"
+        ]
+      },
+      "danger-text": {
+        "role": "status",
+        "displayName": "Danger Text (light)",
+        "canonical": "oklch(0.5 0.18 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.036 27)",
+          "oklch(0.26 0.093 27)",
+          "oklch(0.37 0.149 27)",
+          "oklch(0.48 0.180 27)",
+          "oklch(0.60 0.180 27)",
+          "oklch(0.72 0.168 27)",
+          "oklch(0.84 0.096 27)",
+          "oklch(0.95 0.030 27)"
+        ]
+      },
+      "danger-text-dark": {
+        "role": "status",
+        "displayName": "Danger Text (dark)",
+        "canonical": "oklch(0.79 0.12 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.024 27)",
+          "oklch(0.26 0.062 27)",
+          "oklch(0.37 0.099 27)",
+          "oklch(0.48 0.120 27)",
+          "oklch(0.60 0.120 27)",
+          "oklch(0.72 0.112 27)",
+          "oklch(0.84 0.064 27)",
+          "oklch(0.95 0.020 27)"
+        ]
+      },
+      "stem-vocals": {
+        "role": "tertiary",
+        "displayName": "Vocals, Dark Straw (light)",
+        "canonical": "oklch(0.64 0.14 66)",
+        "tonalRamp": [
+          "oklch(0.15 0.028 66)",
+          "oklch(0.26 0.072 66)",
+          "oklch(0.37 0.116 66)",
+          "oklch(0.48 0.140 66)",
+          "oklch(0.60 0.140 66)",
+          "oklch(0.72 0.131 66)",
+          "oklch(0.84 0.075 66)",
+          "oklch(0.95 0.023 66)"
+        ]
+      },
+      "stem-vocals-dark": {
+        "role": "tertiary",
+        "displayName": "Vocals, Dark Straw (dark)",
+        "canonical": "oklch(0.77 0.135 70)",
+        "tonalRamp": [
+          "oklch(0.15 0.027 70)",
+          "oklch(0.26 0.069 70)",
+          "oklch(0.37 0.112 70)",
+          "oklch(0.48 0.135 70)",
+          "oklch(0.60 0.135 70)",
+          "oklch(0.72 0.126 70)",
+          "oklch(0.84 0.072 70)",
+          "oklch(0.95 0.023 70)"
+        ]
+      },
+      "stem-drums": {
+        "role": "tertiary",
+        "displayName": "Drums, Bronze (light)",
+        "canonical": "oklch(0.55 0.13 42)",
+        "tonalRamp": [
+          "oklch(0.15 0.026 42)",
+          "oklch(0.26 0.067 42)",
+          "oklch(0.37 0.108 42)",
+          "oklch(0.48 0.130 42)",
+          "oklch(0.60 0.130 42)",
+          "oklch(0.72 0.121 42)",
+          "oklch(0.84 0.069 42)",
+          "oklch(0.95 0.022 42)"
+        ]
+      },
+      "stem-drums-dark": {
+        "role": "tertiary",
+        "displayName": "Drums, Bronze (dark)",
+        "canonical": "oklch(0.67 0.125 44)",
+        "tonalRamp": [
+          "oklch(0.15 0.025 44)",
+          "oklch(0.26 0.064 44)",
+          "oklch(0.37 0.104 44)",
+          "oklch(0.48 0.125 44)",
+          "oklch(0.60 0.125 44)",
+          "oklch(0.72 0.117 44)",
+          "oklch(0.84 0.067 44)",
+          "oklch(0.95 0.021 44)"
+        ]
+      },
+      "stem-bass": {
+        "role": "tertiary",
+        "displayName": "Bass, Deep Temper-Blue (light)",
+        "canonical": "oklch(0.5 0.15 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.030 262)",
+          "oklch(0.26 0.077 262)",
+          "oklch(0.37 0.124 262)",
+          "oklch(0.48 0.150 262)",
+          "oklch(0.60 0.150 262)",
+          "oklch(0.72 0.140 262)",
+          "oklch(0.84 0.080 262)",
+          "oklch(0.95 0.025 262)"
+        ]
+      },
+      "stem-bass-dark": {
+        "role": "tertiary",
+        "displayName": "Bass, Deep Temper-Blue (dark)",
+        "canonical": "oklch(0.63 0.14 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.028 262)",
+          "oklch(0.26 0.072 262)",
+          "oklch(0.37 0.116 262)",
+          "oklch(0.48 0.140 262)",
+          "oklch(0.60 0.140 262)",
+          "oklch(0.72 0.131 262)",
+          "oklch(0.84 0.075 262)",
+          "oklch(0.95 0.023 262)"
+        ]
+      },
+      "stem-guitar": {
+        "role": "tertiary",
+        "displayName": "Guitar, Peacock Purple (light)",
+        "canonical": "oklch(0.52 0.16 318)",
+        "tonalRamp": [
+          "oklch(0.15 0.032 318)",
+          "oklch(0.26 0.082 318)",
+          "oklch(0.37 0.133 318)",
+          "oklch(0.48 0.160 318)",
+          "oklch(0.60 0.160 318)",
+          "oklch(0.72 0.149 318)",
+          "oklch(0.84 0.085 318)",
+          "oklch(0.95 0.027 318)"
+        ]
+      },
+      "stem-guitar-dark": {
+        "role": "tertiary",
+        "displayName": "Guitar, Peacock Purple (dark)",
+        "canonical": "oklch(0.65 0.15 318)",
+        "tonalRamp": [
+          "oklch(0.15 0.030 318)",
+          "oklch(0.26 0.077 318)",
+          "oklch(0.37 0.124 318)",
+          "oklch(0.48 0.150 318)",
+          "oklch(0.60 0.150 318)",
+          "oklch(0.72 0.140 318)",
+          "oklch(0.84 0.080 318)",
+          "oklch(0.95 0.025 318)"
+        ]
+      },
+      "stem-piano": {
+        "role": "tertiary",
+        "displayName": "Piano, Light Temper-Blue (light)",
+        "canonical": "oklch(0.6 0.095 232)",
+        "tonalRamp": [
+          "oklch(0.15 0.019 232)",
+          "oklch(0.26 0.049 232)",
+          "oklch(0.37 0.079 232)",
+          "oklch(0.48 0.095 232)",
+          "oklch(0.60 0.095 232)",
+          "oklch(0.72 0.089 232)",
+          "oklch(0.84 0.051 232)",
+          "oklch(0.95 0.016 232)"
+        ]
+      },
+      "stem-piano-dark": {
+        "role": "tertiary",
+        "displayName": "Piano, Light Temper-Blue (dark)",
+        "canonical": "oklch(0.8 0.08 230)",
+        "tonalRamp": [
+          "oklch(0.15 0.016 230)",
+          "oklch(0.26 0.041 230)",
+          "oklch(0.37 0.066 230)",
+          "oklch(0.48 0.080 230)",
+          "oklch(0.60 0.080 230)",
+          "oklch(0.72 0.075 230)",
+          "oklch(0.84 0.043 230)",
+          "oklch(0.95 0.013 230)"
+        ]
+      },
+      "stem-other": {
+        "role": "tertiary",
+        "displayName": "Other, Steel Grey (light)",
+        "canonical": "oklch(0.55 0.025 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 250)",
+          "oklch(0.26 0.013 250)",
+          "oklch(0.37 0.021 250)",
+          "oklch(0.48 0.025 250)",
+          "oklch(0.60 0.025 250)",
+          "oklch(0.72 0.023 250)",
+          "oklch(0.84 0.013 250)",
+          "oklch(0.95 0.004 250)"
+        ]
+      },
+      "stem-other-dark": {
+        "role": "tertiary",
+        "displayName": "Other, Steel Grey (dark)",
+        "canonical": "oklch(0.7 0.022 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 250)",
+          "oklch(0.26 0.011 250)",
+          "oklch(0.37 0.018 250)",
+          "oklch(0.48 0.022 250)",
+          "oklch(0.60 0.022 250)",
+          "oklch(0.72 0.021 250)",
+          "oklch(0.84 0.012 250)",
+          "oklch(0.95 0.004 250)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Drop-field call to action and the Results track name; one per screen at most. Wide (112%)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Screen titles in the header, staged-files heading, empty states, dialog titles. Wide (112%)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default UI text; item names step up to 540-620 weight."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Metadata, help text, stage and ETA readouts, footnotes."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button and control text; 15px on large buttons."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Condensed stamped caps for section names, column heads, stem names, S/M toggles. Never a kicker."
+      },
+      "figures": {
+        "displayName": "Figures",
+        "purpose": "Tabular numerals for every time, size, count, dB and step number."
+      }
+    },
+    "shadows": [
+      {
+        "name": "pop",
+        "value": "0 12px 32px -8px oklch(0.25 0.03 258 / 0.28), 0 2px 6px oklch(0.25 0.03 258 / 0.12)",
+        "purpose": "Light theme. Dialogs, menus, tooltips, toasts only."
+      },
+      {
+        "name": "pop-dark",
+        "value": "0 16px 40px -8px oklch(0.05 0.02 258 / 0.7), 0 2px 8px oklch(0.05 0.02 258 / 0.4)",
+        "purpose": "Dark theme. Dialogs, menus, tooltips, toasts only."
+      },
+      {
+        "name": "contact",
+        "value": "0 1px 2px oklch(0 0 0 / 0.18)",
+        "purpose": "Checked segment; thumbs use 0 1px 2-3px at 30-35%."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Entrances: rows, dialogs, switch thumb, split-bar parting."
+      },
+      {
+        "name": "state",
+        "value": "150ms ease-out",
+        "purpose": "Hover, border, colour and press changes."
+      },
+      {
+        "name": "enter-row",
+        "value": "200ms ease-out-expo, from translateY(-4px) and 0 opacity",
+        "purpose": "New list rows and the advanced panel."
+      },
+      {
+        "name": "rise",
+        "value": "220ms ease-out-expo, 8px rise from 0.985 scale; overlay fades 160ms",
+        "purpose": "Dialogs."
+      },
+      {
+        "name": "part",
+        "value": "520ms ease-out-expo, gap from 0",
+        "purpose": "Split bar opening into bands when a job lands, and the preset picker's split preview when the choice changes (bands fade in staggered 35ms)."
+      },
+      {
+        "name": "quench",
+        "value": "640ms ease-out, from heat, 120ms delay + 55ms stagger per band",
+        "purpose": "Each band cooling into its stem colour."
+      },
+      {
+        "name": "breathe",
+        "value": "1.6s ease-in-out infinite, opacity 1 to 0.35",
+        "purpose": "Engine starting dot, and the centre lines of placeholder Results lanes (staggered 120ms) while waveforms decode."
+      },
+      {
+        "name": "sweep",
+        "value": "1.2s ease-in-out infinite",
+        "purpose": "Indeterminate bar while a model loads or the engine starts."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "1ms",
+        "purpose": "All animation and transition durations under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "settings-stack",
+        "value": "760px"
+      },
+      {
+        "name": "rail-collapse",
+        "value": "900px"
+      },
+      {
+        "name": "separate-stack",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one screen action (Separate). Straw, large.",
+      "html": "<button class=\"ds-btn-primary\">Separate <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 20px; border:1px solid var(--straw-edge); border-radius:6px; background:var(--straw); color:var(--straw-ink); font-family:'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size:15px; font-weight:560; cursor:pointer; transition:background-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-primary:hover { background:var(--straw-hover); } .ds-btn-primary:active { transform:translateY(1px); } .ds-btn-primary:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Default button: panel fill, strong hairline.",
+      "html": "<button class=\"ds-btn-secondary\">Export</button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px; border:1px solid var(--line-strong); border-radius:6px; background:var(--panel); color:var(--ink); font-family:'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size:13.5px; font-weight:560; cursor:pointer; transition:background-color 150ms ease-out, border-color 150ms ease-out, transform 150ms ease-out; } .ds-btn-secondary:hover { background:var(--panel-2); border-color:var(--ink-3); } .ds-btn-secondary:active { transform:translateY(1px); } .ds-btn-secondary:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis actions: Cancel, Reset mix, Try a demo track.",
+      "html": "<button class=\"ds-btn-ghost\">Reset mix</button>",
+      "css": ".ds-btn-ghost { display:inline-flex; align-items:center; gap:8px; height:32px; padding:0 12px; border:0; border-radius:6px; background:transparent; color:var(--ink-2); font-family:'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size:13.5px; font-weight:560; cursor:pointer; transition:background-color 150ms ease-out, color 150ms ease-out; } .ds-btn-ghost:hover { background:var(--panel-2); color:var(--ink); } .ds-btn-ghost:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "input",
+      "refersTo": "segmented",
+      "description": "Mutually exclusive options in a sunk trough (Stems / Original, overlap).",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-item\" aria-checked=\"true\">Stems</button><button class=\"ds-seg-item\" aria-checked=\"false\">Original</button></div>",
+      "css": ".ds-seg { display:inline-flex; padding:3px; border:1px solid var(--line); border-radius:6px; background:var(--ground-sunk); } .ds-seg-item { height:28px; padding:0 12px; border:0; border-radius:4px; background:transparent; color:var(--ink-2); font-family:'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size:13px; font-weight:540; cursor:pointer; transition:color 150ms ease-out; } .ds-seg-item:hover { color:var(--ink); } .ds-seg-item[aria-checked=\"true\"] { background:var(--panel-2); color:var(--ink); box-shadow:0 1px 2px oklch(0 0 0 / 0.18); } .ds-seg-item:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }"
+    },
+    {
+      "name": "Engine Pill",
+      "kind": "chip",
+      "refersTo": "engine-pill",
+      "description": "Header status: state dot, state, device.",
+      "html": "<div class=\"ds-pill\"><span class=\"ds-pill-dot\"></span><span class=\"ds-pill-state\">Busy · 2 jobs</span><span class=\"ds-pill-detail\">Apple M3 Pro GPU · MPS</span></div>",
+      "css": ".ds-pill { display:inline-flex; align-items:center; gap:8px; height:28px; padding:0 12px; border:1px solid var(--line); border-radius:9999px; background:var(--panel); color:var(--ink-2); font-family:'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size:12.5px; font-weight:540; } .ds-pill-dot { width:7px; height:7px; border-radius:9999px; background:var(--straw); } .ds-pill-state { color:var(--ink); } .ds-pill-detail { color:var(--ink-3); }"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "rail-item",
+      "description": "Gun-blue rail with straw active icon.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-item\" aria-current=\"page\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2\"/></svg>Separate<span class=\"ds-rail-count\">2</span></a><a class=\"ds-rail-item\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"><path d=\"M4 21V14M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4\"/></svg>Results</a></nav>",
+      "css": ".ds-rail { display:flex; flex-direction:column; gap:2px; width:208px; padding:12px; background:var(--rail); } .ds-rail-item { display:flex; align-items:center; gap:12px; height:36px; padding:0 10px; border-radius:6px; color:var(--rail-ink-2); font-family:'Archivo Variable', ui-sans-serif, system-ui, sans-serif; font-size:14px; font-weight:540; text-decoration:none; transition:background-color 150ms ease-out, color 150ms ease-out; } .ds-rail-item:hover { background:color-mix(in oklch, var(--rail-2) 60%, transparent); color:var(--rail-ink); } .ds-rail-item[aria-current=\"page\"] { background:var(--rail-2); color:var(--rail-ink); } .ds-rail-item[aria-current=\"page\"] svg { color:var(--straw); } .ds-rail-item:focus-visible { outline:2px solid var(--focus); outline-offset:2px; } .ds-rail-count { margin-left:auto; min-width:20px; padding:0 6px; border-radius:9999px; background:var(--rail-line); color:var(--rail-ink); font-size:11.5px; font-weight:640; line-height:20px; text-align:center; font-variant-numeric:tabular-nums; }"
+    },
+    {
+      "name": "Preset Picker",
+      "kind": "card",
+      "refersTo": "preset-picker",
+      "description": "Stems × quality tiles (6px, straw-edge on straw-tint when checked) in a 12px panel, with the named split preview and the chosen preset's facts.",
+      "html": "<section class=\"ds-picker\"><div class=\"ds-picker-head\"><h2 class=\"ds-stamp\">Split into</h2><button class=\"ds-picker-opt\">Options</button></div><div class=\"ds-axes\"><span class=\"ds-stamp\">Stems</span><div class=\"ds-row\" role=\"radiogroup\"><button class=\"ds-tile\" role=\"radio\" data-state=\"unchecked\"><span><b>2</b> stems</span><span class=\"ds-mini\"><i style=\"background:var(--stem-vocals)\"></i><i style=\"background:var(--stem-other)\"></i></span></button><button class=\"ds-tile\" role=\"radio\" data-state=\"unchecked\"><span><b>4</b> stems</span><span class=\"ds-mini\"><i style=\"background:var(--stem-vocals)\"></i><i style=\"background:var(--stem-drums)\"></i><i style=\"background:var(--stem-bass)\"></i><i style=\"background:var(--stem-other)\"></i></span></button><button class=\"ds-tile\" role=\"radio\" data-state=\"checked\"><span><b>6</b> stems</span><span class=\"ds-mini\"><i style=\"background:var(--stem-vocals)\"></i><i style=\"background:var(--stem-drums)\"></i><i style=\"background:var(--stem-bass)\"></i><i style=\"background:var(--stem-guitar)\"></i><i style=\"background:var(--stem-piano)\"></i><i style=\"background:var(--stem-other)\"></i></span></button></div><span class=\"ds-stamp\">Quality</span><div class=\"ds-row\" role=\"radiogroup\"><button class=\"ds-tile\" role=\"radio\" data-state=\"unchecked\"><span class=\"ds-q\">Fast</span><span class=\"ds-qp\">6-stem fast</span></button><button class=\"ds-tile\" role=\"radio\" data-state=\"checked\"><span class=\"ds-q\">Best</span><span class=\"ds-qp\">Ultimate</span></button></div></div><div class=\"ds-preview\"><div><i style=\"background:var(--stem-vocals)\"></i><span class=\"ds-stamp\">Vocals</span></div><div><i style=\"background:var(--stem-drums)\"></i><span class=\"ds-stamp\">Drums</span></div><div><i style=\"background:var(--stem-bass)\"></i><span class=\"ds-stamp\">Bass</span></div><div><i style=\"background:var(--stem-guitar)\"></i><span class=\"ds-stamp\">Guitar</span></div><div><i style=\"background:var(--stem-piano)\"></i><span class=\"ds-stamp\">Piano</span></div><div><i style=\"background:var(--stem-other)\"></i><span class=\"ds-stamp\">Other</span></div></div><div class=\"ds-picker-foot\"><span class=\"ds-pname\">Ultimate</span> <span class=\"ds-stamp\">Default</span><p class=\"ds-facts\">4 models · 1.6 GB</p></div></section>",
+      "css": ".ds-picker { width:460px; padding:20px 24px; border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); font-family:'Archivo Variable', ui-sans-serif, system-ui, sans-serif; } .ds-picker-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; } .ds-picker-head .ds-stamp { margin:0; color:var(--ink-2); } .ds-picker-opt { border:0; background:transparent; color:var(--ink-2); font:inherit; font-size:13px; font-weight:540; cursor:pointer; } .ds-picker-opt:hover { color:var(--ink); } .ds-stamp { font-size:11px; line-height:14px; font-weight:640; font-stretch:76%; letter-spacing:0.085em; text-transform:uppercase; color:var(--ink-3); } .ds-axes { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:10px 20px; } .ds-row { display:flex; gap:8px; } .ds-tile { display:flex; flex:1; min-width:0; flex-direction:column; align-items:stretch; padding:8px 12px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); font:inherit; font-size:12.5px; text-align:left; cursor:pointer; transition:border-color 150ms ease-out, background-color 150ms ease-out; } .ds-tile[data-state=\"unchecked\"]:hover { border-color:var(--line-strong); background:var(--panel-2); } .ds-tile[data-state=\"checked\"] { border-color:var(--straw-edge); background:var(--straw-tint); } .ds-tile:disabled { border-style:dashed; cursor:not-allowed; } .ds-tile:focus-visible { outline:2px solid var(--focus); outline-offset:2px; } .ds-tile b { font-size:17px; font-weight:640; font-variant-numeric:tabular-nums; margin-right:6px; } .ds-tile > span:first-child { color:var(--ink-2); } .ds-tile b { color:var(--ink); } .ds-mini { display:flex; gap:2px; height:6px; margin-top:8px; } .ds-mini i { flex:1; border-radius:2px; } .ds-q { font-size:13.5px; font-weight:600; line-height:18px; } .ds-qp { font-size:12px; line-height:16px; color:var(--ink-3); } .ds-preview { display:flex; gap:3px; margin-top:24px; animation:ds-part 520ms cubic-bezier(0.16,1,0.3,1) both; } .ds-preview div { flex:1; min-width:0; } .ds-preview i { display:block; height:12px; border-radius:2px; } .ds-preview .ds-stamp { display:block; margin-top:8px; color:var(--ink-2); } .ds-picker-foot { margin-top:20px; padding-top:16px; border-top:1px solid var(--line); } .ds-pname { font-size:14.5px; font-weight:620; } .ds-facts { margin:12px 0 0; font-size:12.5px; line-height:18px; color:var(--ink-3); } @keyframes ds-part { from { gap:0; } } @media (prefers-reduced-motion: reduce) { .ds-preview { animation-duration:1ms; } }"
+    },
+    {
+      "name": "Split Bar",
+      "kind": "custom",
+      "refersTo": "stem-bands",
+      "description": "Signature: one heated bar with stage ticks while running; parts into stem bands when the job lands.",
+      "html": "<div class=\"ds-jobbar\"><span class=\"ds-jobbar-fill\" style=\"width:38%\"></span><span class=\"ds-tick\" style=\"left:33.3%\"></span><span class=\"ds-tick\" style=\"left:66.6%\"></span></div><div class=\"ds-split\"><i style=\"background:var(--stem-vocals)\"></i><i style=\"background:var(--stem-drums)\"></i><i style=\"background:var(--stem-bass)\"></i><i style=\"background:var(--stem-guitar)\"></i><i style=\"background:var(--stem-piano)\"></i><i style=\"background:var(--stem-other)\"></i></div>",
+      "css": ".ds-jobbar { position:relative; width:420px; height:8px; margin-bottom:16px; overflow:hidden; border-radius:2px; background:var(--line); } .ds-jobbar-fill { position:absolute; inset:0 auto 0 0; background:var(--heat); transition:width 200ms linear; } .ds-tick { position:absolute; top:0; bottom:0; width:1px; background:var(--panel); } .ds-split { display:flex; gap:3px; width:420px; height:8px; animation:ds-part 520ms cubic-bezier(0.16,1,0.3,1) both; } .ds-split i { flex:1; border-radius:2px; animation:ds-quench 640ms ease-out both; } .ds-split i:nth-child(1){animation-delay:120ms} .ds-split i:nth-child(2){animation-delay:175ms} .ds-split i:nth-child(3){animation-delay:230ms} .ds-split i:nth-child(4){animation-delay:285ms} .ds-split i:nth-child(5){animation-delay:340ms} .ds-split i:nth-child(6){animation-delay:395ms} @keyframes ds-part { from { gap:0; } } @keyframes ds-quench { from { background:var(--heat); } } @media (prefers-reduced-motion: reduce) { .ds-split, .ds-split i { animation-duration:1ms; } }"
+    },
+    {
+      "name": "Mixer Lane Toggles",
+      "kind": "button",
+      "refersTo": "lane-toggle-solo",
+      "description": "Stamped S/M toggles on each stem lane; solo is straw, mute is solid ink-3.",
+      "html": "<span class=\"ds-lane-key\"><i class=\"ds-swatch\" style=\"background:var(--stem-vocals)\"></i><span class=\"ds-lane-name\">Vocals</span><button class=\"ds-toggle ds-solo\" aria-pressed=\"true\">S</button><button class=\"ds-toggle ds-mute\" aria-pressed=\"false\">M</button></span>",
+      "css": ".ds-lane-key { display:inline-flex; align-items:center; gap:10px; width:184px; font-family:'Archivo Variable', ui-sans-serif, system-ui, sans-serif; } .ds-swatch { width:10px; height:10px; border-radius:2px; } .ds-lane-name { flex:1; font-size:11.5px; font-weight:640; font-stretch:76%; letter-spacing:0.085em; text-transform:uppercase; color:var(--ink); } .ds-toggle { display:grid; place-items:center; width:26px; height:22px; border:1px solid var(--line-strong); border-radius:4px; background:transparent; color:var(--ink-3); font-size:11px; font-weight:640; font-stretch:76%; letter-spacing:0.085em; cursor:pointer; transition:background-color 100ms, border-color 100ms, color 100ms; } .ds-toggle:hover { border-color:var(--ink-3); color:var(--ink); } .ds-solo[aria-pressed=\"true\"] { border-color:var(--straw-edge); background:var(--straw); color:var(--straw-ink); } .ds-mute[aria-pressed=\"true\"] { border-color:var(--ink-3); background:var(--ink-3); color:var(--ground); } .ds-toggle:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tempered Steel",
+    "overview": "StemForge is drawn as a forge's workbench: a cool blue-black ground of blackened steel (planished, near-white steel in the light theme), a gun-blued rail that stays blued in both themes, and a single pale straw temper colour for whatever you act on or select. Separation is shown as tempering. A job's bar heats through its stages as one continuous straw-hot piece, then splits into one band per stem, and each stem keeps its tempering-scale colour everywhere it appears: the preset picker, the queue, the Results list, the mixer lanes, the waveforms, the volume fills, the wordmark.\n\nThe density is a desktop tool's, sized beside a DAW: 14px body, 32px buttons, 76px mixer lanes, tabular figures for every time and size. Structure comes from hairlines and tonal steps between ground, sunk wells and panels. There are no textures, glows, metal gradients, or knobs; the steel is in the colour temperature and the stamped labels, not in rendered material.",
+    "keyCharacteristics": [
+      "One family, Archivo variable, set at three widths: wide for titles, normal for UI, condensed stamped caps for labels.",
+      "Straw is the only action and selection colour; stems carry the only other chroma.",
+      "Flat, hairline-bordered surfaces; shadow only on things that float.",
+      "The split bar is the signature: the preset picker's split preview, running fill, split bands, Results lanes."
+    ],
+    "rules": [
+      {
+        "name": "The One Temper Rule",
+        "body": "Straw marks the action you take or the thing you selected, and nothing else. If two straw things compete on one screen, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stem Identity Rule",
+        "body": "A stem's colour comes from `stemColor()` and is the same in every view, in the order vocals, drums, bass, guitar, piano, other. Stem colours never decorate non-stem UI.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blued Rail Rule",
+        "body": "The rail is gun blue in both themes; theme changes the ground, never the rail's identity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamp Rule",
+        "body": "Stamped caps name a section, a column or a stem; they never sit above a headline as a decorative kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Any number that changes or lines up with another number is set in tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Float-Only Rule",
+        "body": "A shadow means the layer floats above the window. Cards, rows and panels in the page never carry one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** spend straw only on the primary action, the current selection and the solo state.",
+      "**Do** colour stems with `stemColor()` and order them vocals, drums, bass, guitar, piano, other.",
+      "**Do** set every changing or aligned number in tabular figures.",
+      "**Do** use the stamp (11px, 76% width, uppercase) for section names, column heads and stem names.",
+      "**Do** separate surfaces with 1px hairlines and tonal steps; keep the 2/4/6/8/12px radius ladder.",
+      "**Do** keep the rail gun blue in both themes."
+    ],
+    "donts": [
+      "**Don't** add textures, glows, metal gradients or skeuomorphic knobs; levels are sliders.",
+      "**Don't** introduce a second accent colour or use a stem colour for non-stem UI.",
+      "**Don't** put shadows on in-page cards, rows or panels; Pop is for floating layers only.",
+      "**Don't** place a stamp above a headline as a kicker or eyebrow.",
+      "**Don't** put white text on straw; text on straw is straw-ink."
+    ]
+  }
+}

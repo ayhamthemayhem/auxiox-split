@@ -1,0 +1,258 @@
+# StemForge presets and model catalog.
+#
+# Everything model-specific lives here, never in Python. Filenames were confirmed against
+# audio-separator 0.49.1's catalog (Separator.list_supported_model_files); SHA-256 values are
+# the ones that release bundles in model-checksums.json; sizes come from the release mirror.
+# URLs are tried in order. Licences say "Unverified" unless the upstream licence is known:
+# never bundle these weights, and check each licence before any commercial release.
+
+# Metadata audio-separator reads from the model folder when it loads any model.
+# Fetched once alongside the first model download, so later runs work offline.
+catalog_files:
+  - name: download_checks.json
+    urls:
+      - https://raw.githubusercontent.com/TRvlvr/application_data/main/filelists/download_checks.json
+
+models:
+  bs-roformer-viperx:
+    name: BS-RoFormer viperx
+    architecture: BS-RoFormer
+    arch: mdxc
+    role: Vocals
+    load: model_bs_roformer_ep_317_sdr_12.9755.ckpt
+    license: Unverified
+    source: UVR model repository, via the audio-separator mirror
+    source_url: https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models
+    notes: Strong all-round vocal model (BS-Roformer-Viperx-1297); first pass of the Ultimate vocal ensemble.
+    files:
+      - name: model_bs_roformer_ep_317_sdr_12.9755.ckpt
+        size: 639331213
+        sha256: 5b84f37e8d444c8cb30c79d77f613a41c05868ff9c9ac6c7049c00aefae115aa
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/model_bs_roformer_ep_317_sdr_12.9755.ckpt
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/model_bs_roformer_ep_317_sdr_12.9755.ckpt
+      - name: model_bs_roformer_ep_317_sdr_12.9755.yaml
+        size: 2273
+        sha256: 2bfdd16c656bd9519aba757cc4f8834b7ede675eb1e00ec4772d74ae1c41af7f
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/model_bs_roformer_ep_317_sdr_12.9755.yaml
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/mdx_model_data/mdx_c_configs/model_bs_roformer_ep_317_sdr_12.9755.yaml
+
+  melband-roformer-big-beta4:
+    name: Mel-RoFormer big beta4
+    architecture: Mel-RoFormer
+    arch: mdxc
+    role: Vocals
+    load: melband_roformer_big_beta4.ckpt
+    license: Unverified
+    source: audio-separator mirror (Big Beta 4 FT by unwa)
+    source_url: https://github.com/nomadkaraoke/python-audio-separator/releases/tag/model-configs
+    notes: Fuller vocals with more breath and reverb tail; pairs well in an ensemble.
+    files:
+      - name: melband_roformer_big_beta4.ckpt
+        size: 1574477088
+        sha256: 700a9bd3831d4f7f44cc0019b238774e31045bcbc361fbb69235535c40fc1454
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/melband_roformer_big_beta4.ckpt
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/melband_roformer_big_beta4.ckpt
+      - name: config_melbandroformer_big_beta4.yaml
+        size: 908
+        sha256: 464f21925d2744be6af64cf9ee78d5937d11cfde0b91f819cb1f631acccab603
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/config_melbandroformer_big_beta4.yaml
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/mdx_model_data/mdx_c_configs/config_melbandroformer_big_beta4.yaml
+
+  vocals-mel-band-roformer:
+    name: Mel-Band RoFormer vocals
+    architecture: Mel-RoFormer
+    arch: mdxc
+    role: Vocals
+    load: vocals_mel_band_roformer.ckpt
+    license: Unverified
+    source: UVR model repository, via the audio-separator mirror (by Kimberley Jensen)
+    source_url: https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models
+    notes: Third voice in the max ensemble; cleaner sibilance.
+    files:
+      - name: vocals_mel_band_roformer.ckpt
+        size: 913106900
+        sha256: 87201f4d31afb5bc79993230fc49446918425574db48c01c405e44f365c7559e
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/vocals_mel_band_roformer.ckpt
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/vocals_mel_band_roformer.ckpt
+      - name: vocals_mel_band_roformer.yaml
+        size: 944
+        sha256: b958b29c8f7195f0d86bee6759a33980db675c4ecaf2fcaa80fa125828e6cd38
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/vocals_mel_band_roformer.yaml
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/mdx_model_data/mdx_c_configs/vocals_mel_band_roformer.yaml
+
+  bs-roformer-sw:
+    name: BS-RoFormer SW
+    architecture: BS-RoFormer
+    arch: mdxc
+    role: 6 stems
+    load: BS-Roformer-SW.ckpt
+    license: Unverified
+    source: audio-separator mirror (BS Roformer SW by jarredou)
+    source_url: https://github.com/nomadkaraoke/python-audio-separator/releases/tag/model-configs
+    notes: Vocals, drums, bass, guitar, piano and other in one pass.
+    files:
+      - name: BS-Roformer-SW.ckpt
+        size: 699412152
+        sha256: 24e7d35ee9c64415673d3fd33e06a67cac2c103c5df6267ba1576459c775916e
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/BS-Roformer-SW.ckpt
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/BS-Roformer-SW.ckpt
+      - name: BS-Roformer-SW.yaml
+        size: 4653
+        sha256: b558996f1e25eb48798bd6502505a5de94c4f966d6edfb1a0420f06cc40b501a
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/BS-Roformer-SW.yaml
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/mdx_model_data/mdx_c_configs/BS-Roformer-SW.yaml
+
+  melband-instrumental-instv7n:
+    name: Mel-Band instrumental v7n
+    architecture: Mel-RoFormer
+    arch: mdxc
+    role: Instrumental
+    load: mel_band_roformer_instrumental_instv7n_gabox.ckpt
+    license: Unverified
+    source: audio-separator mirror (INSTV7N by Gabox)
+    source_url: https://github.com/nomadkaraoke/python-audio-separator/releases/tag/model-configs
+    notes: Instrumental-focused model. No preset uses it yet.
+    files:
+      - name: mel_band_roformer_instrumental_instv7n_gabox.ckpt
+        size: 913026650
+        sha256: b0ca36af5d1314be46b56c8a53b6be02f98511fa5d7e3e196fd895755e65be3c
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/mel_band_roformer_instrumental_instv7n_gabox.ckpt
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/mel_band_roformer_instrumental_instv7n_gabox.ckpt
+      - name: config_mel_band_roformer_instrumental_gabox.yaml
+        size: 920
+        sha256: 723af6755b5624be0a58351a13c930c472b51ef677cf2c7943394fefed7c3d4d
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/config_mel_band_roformer_instrumental_gabox.yaml
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/mdx_model_data/mdx_c_configs/config_mel_band_roformer_instrumental_gabox.yaml
+
+  htdemucs-ft:
+    name: Hybrid Demucs fine-tuned
+    architecture: Demucs
+    arch: demucs
+    role: 4 stems
+    load: htdemucs_ft.yaml
+    license: MIT
+    source: facebookresearch/demucs
+    source_url: https://github.com/facebookresearch/demucs
+    notes: Low memory and CPU-friendly. The fallback when a GPU is busy or absent.
+    files:
+      - name: htdemucs_ft.yaml
+        size: 149
+        sha256: 69470b8c1bbd674437b51bc9fb491327a10ab0396b702c93389b9cf750016346
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/htdemucs_ft.yaml
+          - https://github.com/TRvlvr/model_repo/releases/download/all_public_uvr_models/htdemucs_ft.yaml
+      - name: f7e0c4bc-ba3fe64a.th
+        size: 84141271
+        sha256: ba3fe64ae8ef66ac9a4857222ce48efbdc5eb3ad375cb79dd13debee5aaa4066
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/f7e0c4bc-ba3fe64a.th
+          - https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/f7e0c4bc-ba3fe64a.th
+      - name: d12395a8-e57c48e6.th
+        size: 84141271
+        sha256: e57c48e6b0e38af4f7118d7bd08c49f0a0c0edf7d09143bdd902ea0d237303e6
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/d12395a8-e57c48e6.th
+          - https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/d12395a8-e57c48e6.th
+      - name: 92cfc3b6-ef3bcb9c.th
+        size: 84141271
+        sha256: ef3bcb9c8b40d14ae5d51b6db2587339cc12c6b77c0be151ce6d69002e087bf2
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/92cfc3b6-ef3bcb9c.th
+          - https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/92cfc3b6-ef3bcb9c.th
+      - name: 04573f0d-f3cf25b2.th
+        size: 84141271
+        sha256: f3cf25b222c4eed7cd49dd8b2c9597d50c18bd154090f7b919cfa5f93cf22c49
+        urls:
+          - https://github.com/nomadkaraoke/python-audio-separator/releases/download/model-configs/04573f0d-f3cf25b2.th
+          - https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/04573f0d-f3cf25b2.th
+
+# Presets are small pipelines over named buffers. `mix` is the decoded input.
+#   separate: run one model; `map` renames its stems into buffers (unmapped stems are dropped)
+#   ensemble: run several models and average one stem (mean of aligned waveforms)
+#   subtract / add: a ∓ b, written into `into`
+# `outputs` lists the buffers written as stem files, in order.
+presets:
+  ultimate:
+    name: Ultimate
+    default: true
+    speed: slowest
+    description: A dedicated vocal pass, then a six-stem split of everything else.
+    pipeline:
+      - Vocal RoFormer ensemble on the mix → vocals
+      - Mix minus vocals → instrumental
+      - BS-RoFormer SW on the instrumental → drums, bass, guitar, piano, other
+    steps:
+      - { op: ensemble, models: [bs-roformer-viperx, melband-roformer-big-beta4], input: mix, stem: vocals, into: vocals }
+      - { op: subtract, a: mix, b: vocals, into: instrumental }
+      - op: separate
+        model: bs-roformer-sw
+        input: instrumental
+        map: { drums: drums, bass: bass, guitar: guitar, piano: piano, other: other, vocals: vocal_residue }
+      # Whatever SW still hears as voice in the instrumental stays audible, in "other".
+      - { op: add, a: other, b: vocal_residue, into: other }
+    outputs: [vocals, drums, bass, guitar, piano, other]
+
+  six-fast:
+    name: 6-stem fast
+    speed: fast
+    description: All six stems in a single pass.
+    pipeline:
+      - BS-RoFormer SW on the mix → six stems
+    steps:
+      - op: separate
+        model: bs-roformer-sw
+        input: mix
+        map: { vocals: vocals, drums: drums, bass: bass, guitar: guitar, piano: piano, other: other }
+    outputs: [vocals, drums, bass, guitar, piano, other]
+
+  vocals:
+    name: Vocals / Instrumental
+    speed: fastest
+    description: Acapella and instrumental from one vocal model.
+    pipeline:
+      - BS-RoFormer viperx on the mix → vocals
+      - Mix minus vocals → instrumental
+    steps:
+      - { op: separate, model: bs-roformer-viperx, input: mix, map: { vocals: vocals } }
+      - { op: subtract, a: mix, b: vocals, into: instrumental }
+    outputs: [vocals, instrumental]
+
+  vocals-max:
+    name: Vocals / Instrumental max
+    speed: slow
+    description: Three vocal models averaged for the cleanest two-stem split.
+    pipeline:
+      - Three vocal RoFormers on the mix
+      - Average the vocal estimates → vocals
+      - Mix minus vocals → instrumental
+    steps:
+      - op: ensemble
+        models: [bs-roformer-viperx, melband-roformer-big-beta4, vocals-mel-band-roformer]
+        input: mix
+        stem: vocals
+        into: vocals
+      - { op: subtract, a: mix, b: vocals, into: instrumental }
+    outputs: [vocals, instrumental]
+
+  classic-4:
+    name: Classic 4-stem
+    speed: fast
+    description: Low memory and CPU-friendly.
+    pipeline:
+      - htdemucs_ft on the mix → vocals, drums, bass, other
+    steps:
+      - op: separate
+        model: htdemucs-ft
+        input: mix
+        map: { vocals: vocals, drums: drums, bass: bass, other: other }
+    outputs: [vocals, drums, bass, other]

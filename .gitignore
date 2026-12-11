@@ -1,0 +1,27 @@
+node_modules/
+dist/
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+
+# Tauri
+src-tauri/target/
+src-tauri/binaries/
+src-tauri/gen/schemas/
+
+# Engine
+engine/.venv/
+engine/.pytest_cache/
+engine/.ruff_cache/
+engine/dist/
+engine/build/
+**/__pycache__/
+*.pyc
+
+# Local data
+.stemforge-dev/
+fixtures/out/
+
+# Packaging output (scripts/build-macos.sh)
+release/
