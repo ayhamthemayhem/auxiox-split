@@ -74,7 +74,8 @@ Engine data lives in `~/Library/Application Support/Auxiox Split/`: models, `job
 3. `git push --follow-tags`. The workflow publishes `Auxiox-Split_<v>_aarch64.dmg`, `.app.tar.gz`, `.sig` and `latest.json`.
 4. Installed apps check about 2.5 s after launch (Settings → Updates can turn this off), prompt, download, verify against the built-in key, swap the bundle and relaunch. Queued and running jobs pick up again after the relaunch.
 
-- Repository secrets: `TAURI_SIGNING_PRIVATE_KEY` (the key file's contents) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
+- Repository secrets: `TAURI_SIGNING_PRIVATE_KEY` (the key file's contents) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`. They aren't set yet: the key lives only on this Mac.
+- Releasing from this Mac (how v0.1.0 shipped): steps 1–2, then `AUXIOX_SPLIT_RELEASE_NOTES_FILE=<notes> scripts/build-macos.sh`, `git push --follow-tags`, and `gh release create vX.Y.Z --verify-tag --notes-from-tag --title "Auxiox Split X.Y.Z"` with the DMG, `.app.tar.gz`, `.sig` and `latest.json` from `release/`. `release.yml`'s gate job skips the CI build when the key secret is missing or the release already exists.
 - The releases must be public (`releases/latest/download` needs no auth), or updates fail.
 - A version with a hyphen (`0.2.0-beta.1`) publishes as a pre-release, which `latest` skips.
 - `requireSignedVersion` is on: the signed comment must carry the version `latest.json` announces, which blocks downgrade swaps.
@@ -108,7 +109,7 @@ Engine data lives in `~/Library/Application Support/Auxiox Split/`: models, `job
   - drag-out on Windows/Linux (Reveal works there).
 - macOS release isn't finished:
   - no Developer ID certificate on this Mac yet, so builds are ad-hoc and un-notarized;
-  - no `ci.yml` (tests on push/PR); `release.yml` exists but hasn't run on GitHub yet;
+  - no `ci.yml` (tests on push/PR); `release.yml` hasn't built a release on GitHub yet (no key secrets);
   - no MLX backend.
 - Third-party notices: only `licenses/FFmpeg.md` ships so far. A full notice file for the bundled Python packages is still to do.
 - Quality: no MUSDB18-HQ run yet, so no committed `eval_baseline.json`. On a synthetic test mix, Ultimate's bass (2 dB SDR) trailed 6-stem fast (18 dB): BS-RoFormer SW on the vocal-free instrumental routed the bass to piano. Verify on real music before changing the pipeline.

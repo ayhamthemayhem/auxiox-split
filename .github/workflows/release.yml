@@ -7,6 +7,9 @@
 #   TAURI_SIGNING_PRIVATE_KEY           contents of ~/.tauri/auxiox-split-updater.key
 #   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  contents of ~/.tauri/auxiox-split-updater.password
 # Optional, once there is a Developer ID certificate: see scripts/build-macos.sh.
+#
+# Without the key secret, or when the release was already published from a Mac (scripts/build-macos.sh,
+# then `gh release create`), the build is skipped instead of failing.
 name: Release
 
 on:
@@ -21,7 +24,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          HAS_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+        run: |
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::notice::release $TAG already exists (published from a Mac); nothing to build"
+            echo build=false >> "$GITHUB_OUTPUT"
+          elif [[ "$HAS_KEY" != true ]]; then
+            echo "::notice::no TAURI_SIGNING_PRIVATE_KEY secret: build $TAG on a Mac with scripts/build-macos.sh and publish it with gh release create"
+            echo build=false >> "$GITHUB_OUTPUT"
+          else
+            echo build=true >> "$GITHUB_OUTPUT"
+          fi
+
   macos-arm64:
+    needs: gate
+    if: needs.gate.outputs.build == 'true'
     runs-on: macos-15
     timeout-minutes: 120
     env:
