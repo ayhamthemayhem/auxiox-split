@@ -1,4 +1,4 @@
-# StemForge presets and model catalog.
+# Auxiox Split presets and model catalog.
 #
 # Everything model-specific lives here, never in Python. Filenames were confirmed against
 # audio-separator 0.49.1's catalog (Separator.list_supported_model_files); SHA-256 values are

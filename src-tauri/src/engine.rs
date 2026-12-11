@@ -1,14 +1,14 @@
 //! The Python engine's lifecycle: spawn, readiness handshake, logs, exit watch, kill.
 //!
 //! On launch the shell picks a free port and a 32-byte token, starts the engine and waits
-//! for the line `STEMFORGE_READY` on its stdout (60 s: a frozen engine unpacks slowly the
+//! for the line `AUXIOX_SPLIT_READY` on its stdout (60 s: a frozen engine unpacks slowly the
 //! first time). stdout/stderr go to a rotating log file. The engine's stdin stays open for
 //! its lifetime; if the shell dies without cleaning up, stdin closes and the engine exits
 //! (`--exit-with-parent`). On Unix the engine leads its own process group, so killing the
 //! group also stops its per-job separation processes.
 //!
-//! Dev: `STEMFORGE_ENGINE_URL` (+ `STEMFORGE_ENGINE_TOKEN`) points at an engine you started
-//! yourself; otherwise debug builds run `uv run python -m stemforge_engine` from `engine/`.
+//! Dev: `AUXIOX_SPLIT_ENGINE_URL` (+ `AUXIOX_SPLIT_ENGINE_TOKEN`) points at an engine you started
+//! yourself; otherwise debug builds run `uv run python -m auxiox_split_engine` from `engine/`.
 
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufRead, BufReader, Write};
@@ -22,7 +22,7 @@ use std::time::{Duration, Instant};
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, Manager};
 
-pub const READY_LINE: &str = "STEMFORGE_READY";
+pub const READY_LINE: &str = "AUXIOX_SPLIT_READY";
 const READY_TIMEOUT: Duration = Duration::from_secs(60);
 const LOG_ROTATE_BYTES: u64 = 5 * 1024 * 1024;
 const LOG_KEEP: usize = 3;
@@ -86,9 +86,9 @@ fn new_token() -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
-/// `~/Library/Application Support/StemForge`, `%LOCALAPPDATA%\StemForge`, `~/.local/share/StemForge`.
+/// `~/Library/Application Support/Auxiox Split`, `%LOCALAPPDATA%\Auxiox Split`, `~/.local/share/Auxiox Split`.
 pub fn data_dir() -> PathBuf {
-    dirs::data_local_dir().unwrap_or_else(std::env::temp_dir).join("StemForge")
+    dirs::data_local_dir().unwrap_or_else(std::env::temp_dir).join("Auxiox Split")
 }
 
 pub fn log_dir(app: &AppHandle) -> PathBuf {
@@ -142,14 +142,14 @@ fn engine_command(app: &AppHandle, port: u16, token: &str) -> Result<Command, St
         "--exit-with-parent".to_string(),
     ];
     let mut cmd = if cfg!(debug_assertions) {
-        let uv = find_on_path("uv").ok_or("uv isn't installed, so the dev engine can't start. Install uv, or set STEMFORGE_ENGINE_URL.")?;
+        let uv = find_on_path("uv").ok_or("uv isn't installed, so the dev engine can't start. Install uv, or set AUXIOX_SPLIT_ENGINE_URL.")?;
         let mut c = Command::new(uv);
-        c.current_dir(dev_engine_dir()).args(["run", "--frozen", "python", "-m", "stemforge_engine"]);
+        c.current_dir(dev_engine_dir()).args(["run", "--frozen", "python", "-m", "auxiox_split_engine"]);
         c
     } else {
         let resources = app.path().resource_dir().map_err(|e| e.to_string())?;
-        let exe = if cfg!(windows) { "stemforge-engine.exe" } else { "stemforge-engine" };
-        let path = resources.join("stemforge-engine").join(exe);
+        let exe = if cfg!(windows) { "auxiox-split-engine.exe" } else { "auxiox-split-engine" };
+        let path = resources.join("auxiox-split-engine").join(exe);
         if !path.is_file() {
             return Err(format!("The separation engine is missing from this install ({}).", path.display()));
         }
@@ -164,7 +164,7 @@ fn engine_command(app: &AppHandle, port: u16, token: &str) -> Result<Command, St
         c
     };
     // The token goes through the environment: other local users can read argv (`ps`), not env.
-    cmd.args(common).env("STEMFORGE_ENGINE_TOKEN", token).env("PYTHONUNBUFFERED", "1").stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped());
+    cmd.args(common).env("AUXIOX_SPLIT_ENGINE_TOKEN", token).env("PYTHONUNBUFFERED", "1").stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped());
     #[cfg(unix)]
     {
         use std::os::unix::process::CommandExt;
@@ -182,9 +182,9 @@ fn engine_command(app: &AppHandle, port: u16, token: &str) -> Result<Command, St
 impl Engine {
     /// External engine for development, if configured.
     fn external() -> Option<(u16, String)> {
-        let url = std::env::var("STEMFORGE_ENGINE_URL").ok()?;
+        let url = std::env::var("AUXIOX_SPLIT_ENGINE_URL").ok()?;
         let port = url.rsplit(':').next()?.trim_end_matches('/').parse().ok()?;
-        let token = std::env::var("STEMFORGE_ENGINE_TOKEN").unwrap_or_else(|_| "dev".into());
+        let token = std::env::var("AUXIOX_SPLIT_ENGINE_TOKEN").unwrap_or_else(|_| "dev".into());
         Some((port, token))
     }
 
@@ -254,7 +254,7 @@ impl Engine {
                     // The handshake line is for the shell; the log gets a line a person can read.
                     if line.trim() == READY_LINE {
                         me.mark_ready(generation);
-                        write_log(&log, &format!("--- StemForge {version}: engine ready (pid {pid}, port {port})"));
+                        write_log(&log, &format!("--- Auxiox Split {version}: engine ready (pid {pid}, port {port})"));
                         continue;
                     }
                     write_log(&log, &line);

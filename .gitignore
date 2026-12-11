@@ -20,8 +20,12 @@ engine/build/
 *.pyc
 
 # Local data
-.stemforge-dev/
+.auxiox-split-dev/
 fixtures/out/
 
 # Packaging output (scripts/build-macos.sh)
 release/
+
+# Machine-local tool state
+.impeccable/hook.cache.json
+.impeccable/config.local.json

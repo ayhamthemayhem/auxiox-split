@@ -1,4 +1,4 @@
-//! StemForge desktop shell: a Tauri v2 window around the React UI, plus the engine sidecar.
+//! Auxiox Split desktop shell: a Tauri v2 window around the React UI, plus the engine sidecar.
 
 mod commands;
 mod drag;
@@ -35,7 +35,7 @@ pub fn run() {
             drag::start_drag,
         ])
         .build(tauri::generate_context!())
-        .expect("error while building StemForge");
+        .expect("error while building Auxiox Split");
 
     app.run(|handle, event| {
         // Quitting, or the last window closing, must never leave an engine behind.

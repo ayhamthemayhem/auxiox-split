@@ -5,8 +5,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from stemforge_engine.models import Cancelled, DownloadError, ModelStore
-from stemforge_engine.presets import Catalog
+from auxiox_split_engine.models import Cancelled, DownloadError, ModelStore
+from auxiox_split_engine.presets import Catalog
 
 PAYLOAD = bytes(range(256)) * 4096  # 1 MiB
 SHA = hashlib.sha256(PAYLOAD).hexdigest()

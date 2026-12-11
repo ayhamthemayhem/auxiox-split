@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>StemForge</title>
+    <title>Auxiox Split</title>
     <script>
       // Apply the saved theme before first paint so the window never flashes the wrong one.
       try {
-        var t = JSON.parse(localStorage.getItem('stemforge.ui') || '{}').state?.theme || 'system';
+        var t = JSON.parse(localStorage.getItem('auxiox-split.ui') || '{}').state?.theme || 'system';
         var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       } catch (e) {}

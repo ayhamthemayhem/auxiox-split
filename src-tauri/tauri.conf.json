@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "StemForge",
+  "productName": "Auxiox Split",
   "version": "0.1.0",
-  "identifier": "app.stemforge.desktop",
+  "identifier": "com.auxiox.split",
   "build": {
     "devUrl": "http://localhost:1420",
     "frontendDist": "../dist",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "StemForge",
+        "title": "Auxiox Split",
         "width": 1280,
         "height": 800,
         "minWidth": 760,

@@ -8,7 +8,7 @@ import { modKey, osFamily, pickFiles } from '@/platform';
 import { cn } from '@/lib/cn';
 import { t } from '@/i18n';
 
-export const DEMO_FILE = { path: '~/Music/StemForge Demo/Northbound (synth demo).wav', name: 'Northbound (synth demo).wav', size: 41_200_000 };
+export const DEMO_FILE = { path: '~/Music/Auxiox Split Demo/Northbound (synth demo).wav', name: 'Northbound (synth demo).wav', size: 41_200_000 };
 
 /** The unsplit song, drawn as one grey waveform: what the panel beside it splits into colour. */
 function MixStrip({ active }: { active: boolean }) {

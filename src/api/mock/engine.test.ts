@@ -31,14 +31,14 @@ describe('MockEngine', () => {
     const statuses: Job['status'][] = [];
     engine.subscribe((e: EngineEvent) => e.type === 'job.status' && statuses.push(e.job.status));
     const { job_id } = await engine.createJob({
-      input_path: '~/Music/Song.flac', preset_id: 'vocals', output_dir: '~/Music/StemForge',
+      input_path: '~/Music/Song.flac', preset_id: 'vocals', output_dir: '~/Music/Auxiox Split',
       format: 'wav24', overlap: 4, device: 'auto', tta: false,
     });
     await until(() => statuses.includes('done'));
     expect(statuses).toEqual(['queued', 'downloading_models', 'running', 'done']);
     const job = await engine.job(job_id);
     expect(job.outputs.map((o) => o.stem)).toEqual(['vocals', 'instrumental']);
-    expect(job.outputs[0].path).toBe('~/Music/StemForge/Song/Song - vocals.wav');
+    expect(job.outputs[0].path).toBe('~/Music/Auxiox Split/Song/Song - vocals.wav');
     expect((await engine.models()).find((m) => m.id === 'bs-roformer-viperx')?.installed).toBe(true);
   });
 

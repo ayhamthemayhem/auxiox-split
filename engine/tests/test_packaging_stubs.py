@@ -69,5 +69,5 @@ def test_librosa_mel_filterbank_is_identical_through_the_stub():
         check=True,
         env={"PYTHONPATH": str(STUBS), "PATH": "/usr/bin:/bin"},
     ).stdout
-    assert stub.startswith("0+stemforge.stub") and not real.startswith("0+stemforge.stub")
+    assert stub.startswith("0+auxioxsplit.stub") and not real.startswith("0+auxioxsplit.stub")
     assert real.split(" ", 1)[1] == stub.split(" ", 1)[1]

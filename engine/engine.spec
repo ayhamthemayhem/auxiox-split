@@ -1,7 +1,7 @@
 # PyInstaller spec for the frozen engine (Apple Silicon macOS for now).
 #   cd engine && uv run --frozen --group package pyinstaller engine.spec --noconfirm
-# Produces dist/stemforge-engine/{stemforge-engine,_internal/}; the Tauri bundle ships that folder
-# as Contents/Resources/stemforge-engine/ (see src-tauri/tauri.macos.conf.json).
+# Produces dist/auxiox-split-engine/{auxiox-split-engine,_internal/}; the Tauri bundle ships that folder
+# as Contents/Resources/auxiox-split-engine/ (see src-tauri/tauri.macos.conf.json).
 # ruff: noqa
 from pathlib import Path
 
@@ -19,7 +19,7 @@ _, torchvision_dir = get_package_paths("torchvision")
 binaries = [(str(lib), "torchvision") for lib in Path(torchvision_dir).glob("*_stable.so")]
 
 hiddenimports = (
-    collect_submodules("stemforge_engine")
+    collect_submodules("auxiox_split_engine")
     # load_model() imports the architecture module by name.
     + collect_submodules("audio_separator.separator.architectures")
     # uvicorn picks its loop / protocol implementations by name at startup.
@@ -66,12 +66,12 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="stemforge-engine",
-    console=True,  # the shell reads STEMFORGE_READY from stdout
+    name="auxiox-split-engine",
+    console=True,  # the shell reads AUXIOX_SPLIT_READY from stdout
     strip=False,
     upx=False,
     target_arch="arm64",
     codesign_identity=None,  # scripts/build-macos.sh signs every Mach-O after the build
     entitlements_file=None,
 )
-coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="stemforge-engine")
+coll = COLLECT(exe, a.binaries, a.datas, strip=False, upx=False, name="auxiox-split-engine")

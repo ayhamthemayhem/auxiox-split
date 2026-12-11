@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 import { STEM_ORDER, stemColor } from '@/lib/stems';
 
 /**
- * The split bar: StemForge's signature. One bar per job that
+ * The split bar: Auxiox Split's signature. One bar per job that
  *  - previews a preset as its stem bands,
  *  - fills as one continuous heated bar, ticked per step, while the engine works,
  *  - splits into one tempering-colour band per stem when the job lands.

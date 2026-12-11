@@ -38,6 +38,6 @@ export const useUiSettings = create<UiSettingsState>()(
       setCheckUpdates: (checkUpdates) => set({ checkUpdates }),
       setSkippedVersion: (skippedVersion) => set({ skippedVersion }),
     }),
-    { name: 'stemforge.ui' },
+    { name: 'auxiox-split.ui' },
   ),
 );

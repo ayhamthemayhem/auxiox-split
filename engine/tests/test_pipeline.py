@@ -6,10 +6,10 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from stemforge_engine.audio_io import align
-from stemforge_engine.models import Cancelled, ModelStore
-from stemforge_engine.paths import expose_ffmpeg, find_ffmpeg, presets_file
-from stemforge_engine.pipeline import (
+from auxiox_split_engine.audio_io import align
+from auxiox_split_engine.models import Cancelled, ModelStore
+from auxiox_split_engine.paths import expose_ffmpeg, find_ffmpeg, presets_file
+from auxiox_split_engine.pipeline import (
     Pipeline,
     PipelineError,
     RunOptions,
@@ -19,7 +19,7 @@ from stemforge_engine.pipeline import (
     stages_for,
     tta_combine,
 )
-from stemforge_engine.presets import load_catalog
+from auxiox_split_engine.presets import load_catalog
 
 from .conftest import FakeBackend
 
@@ -192,7 +192,7 @@ def test_unreadable_input_fails_cleanly(tmp_path, all_installed):
 
 
 def test_stems_are_ordinary_files(tmp_path):
-    from stemforge_engine import audio_io
+    from auxiox_split_engine import audio_io
 
     out = tmp_path / "x - vocals.wav"
     audio_io.write(out, np.zeros((441, 2), np.float32), 44100, "wav24")
@@ -200,7 +200,7 @@ def test_stems_are_ordinary_files(tmp_path):
 
 
 def test_non_finite_samples_become_silence(tmp_path):
-    from stemforge_engine import audio_io
+    from auxiox_split_engine import audio_io
 
     x = np.full((441, 2), 0.5, np.float32)
     x[10:20] = np.nan

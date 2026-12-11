@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the FFmpeg that ships inside StemForge for Apple Silicon: LGPL (no --enable-gpl,
+# Build the FFmpeg that ships inside Auxiox Split for Apple Silicon: LGPL (no --enable-gpl,
 # no nonfree), static, audio-only, with exactly what the engine needs.
 #   decode: MP3, M4A (AAC/ALAC), FLAC, WAV, AIFF, OGG (Vorbis/Opus/FLAC), CAF, Matroska audio
 #   encode: pcm_f32le WAV (decode output) and MP3 via LAME (LGPL)
@@ -99,9 +99,9 @@ fi
 
 mkdir -p "$ROOT/licenses"
 cat >"$ROOT/licenses/FFmpeg.md" <<EOF
-# FFmpeg and LAME in StemForge
+# FFmpeg and LAME in Auxiox Split
 
-StemForge runs a separate \`ffmpeg\` program (Contents/MacOS/ffmpeg) to decode audio and encode MP3.
+Auxiox Split runs a separate \`ffmpeg\` program (Contents/MacOS/ffmpeg) to decode audio and encode MP3.
 It is FFmpeg $FFMPEG_VERSION (https://ffmpeg.org), licensed under the GNU Lesser General Public
 License version 2.1 or later, statically linked with LAME $LAME_VERSION (https://lame.sourceforge.io),
 also LGPL. It was built without GPL or non-free components.
@@ -110,7 +110,7 @@ Source code:
 - FFmpeg $FFMPEG_VERSION: https://ffmpeg.org/releases/ffmpeg-$FFMPEG_VERSION.tar.xz (SHA-256 $FFMPEG_SHA256)
 - LAME $LAME_VERSION: https://downloads.sourceforge.net/project/lame/lame/$LAME_VERSION/lame-$LAME_VERSION.tar.gz (SHA-256 $LAME_SHA256)
 
-Rebuild it, or a modified version, with \`scripts/build-ffmpeg-macos.sh\` from the StemForge source,
+Rebuild it, or a modified version, with \`scripts/build-ffmpeg-macos.sh\` from the Auxiox Split source,
 then replace Contents/MacOS/ffmpeg. FFmpeg configure flags:
 
 \`\`\`

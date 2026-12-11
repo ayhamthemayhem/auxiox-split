@@ -26,11 +26,11 @@ os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
 import numpy as np  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from stemforge_engine import audio_io  # noqa: E402
-from stemforge_engine.devices import resolve  # noqa: E402
-from stemforge_engine.paths import default_data_dir  # noqa: E402
-from stemforge_engine.pipeline import RunOptions, Tracker, stages_for  # noqa: E402
-from stemforge_engine.runtime import Runtime  # noqa: E402
+from auxiox_split_engine import audio_io  # noqa: E402
+from auxiox_split_engine.devices import resolve  # noqa: E402
+from auxiox_split_engine.paths import default_data_dir  # noqa: E402
+from auxiox_split_engine.pipeline import RunOptions, Tracker, stages_for  # noqa: E402
+from auxiox_split_engine.runtime import Runtime  # noqa: E402
 
 AUDIO = (".wav", ".flac", ".mp3", ".m4a")
 
@@ -72,7 +72,7 @@ def main() -> int:
             mix_path = find(track, "mix")
             assert mix_path
             mix = audio_io.read(mix_path)
-            with tempfile.TemporaryDirectory(prefix="stemforge-eval-") as out:
+            with tempfile.TemporaryDirectory(prefix="auxiox-split-eval-") as out:
                 t0 = time.monotonic()
                 result = rt.pipeline.run(
                     job_id=f"eval-{pid}-{track.name}",

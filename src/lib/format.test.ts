@@ -10,7 +10,7 @@ describe('format', () => {
     expect(formatEta(12)).toBe('12 s left');
     expect(formatEta(150)).toBe('3 min left');
     expect(formatEta(null)).toBeNull();
-    expect(shortPath('~/Music/StemForge/Low Tide/Low Tide - vocals.wav')).toBe('…/Low Tide/Low Tide - vocals.wav');
+    expect(shortPath('~/Music/Auxiox Split/Low Tide/Low Tide - vocals.wav')).toBe('…/Low Tide/Low Tide - vocals.wav');
   });
 
   it('reads gain as dB and downsamples peaks', () => {

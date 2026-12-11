@@ -1,11 +1,11 @@
 """Smoke test for the frozen engine (spec M7, step 3).
 
-Starts dist/stemforge-engine the way the shell does, checks /health, separates the 10 s fixture
+Starts dist/auxiox-split-engine the way the shell does, checks /health, separates the 10 s fixture
 with the 4-stem (Demucs) and Ultimate (BS-RoFormer, Mel-Band RoFormer, BS-RoFormer SW) presets on
 CPU through the HTTP API (so job processes are spawned by the frozen executable), checks the stems
 add back up to the mix, then confirms the engine exits with its parent.
 
-    cd engine && uv run python scripts/smoke_frozen.py [--engine dist/stemforge-engine/stemforge-engine]
+    cd engine && uv run python scripts/smoke_frozen.py [--engine dist/auxiox-split-engine/auxiox-split-engine]
         [--ffmpeg ../src-tauri/binaries/ffmpeg-aarch64-apple-darwin] [--models <model cache dir>]
 
 Models come from --models (default: the app's model cache); a missing model is downloaded.
@@ -87,11 +87,11 @@ def separate_and_check(client: httpx.Client, preset: str, out: Path, lines: list
 
 
 def main() -> int:
-    from stemforge_engine.paths import default_data_dir
+    from auxiox_split_engine.paths import default_data_dir
 
     ap = argparse.ArgumentParser()
     ap.add_argument(
-        "--engine", type=Path, default=ENGINE_DIR / "dist" / "stemforge-engine" / "stemforge-engine"
+        "--engine", type=Path, default=ENGINE_DIR / "dist" / "auxiox-split-engine" / "auxiox-split-engine"
     )
     ap.add_argument(
         "--ffmpeg",
@@ -111,13 +111,13 @@ def main() -> int:
         if not p.is_file():
             fail(f"missing {p}")
 
-    with tempfile.TemporaryDirectory(prefix="stemforge-smoke-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="auxiox-split-smoke-") as tmp:
         data, out = Path(tmp) / "data", Path(tmp) / "out"
         data.mkdir()
         args.models.mkdir(parents=True, exist_ok=True)
         (data / "models").symlink_to(args.models.resolve())
         token = secrets.token_hex(16)
-        env = {**os.environ, "STEMFORGE_ENGINE_TOKEN": token}
+        env = {**os.environ, "AUXIOX_SPLIT_ENGINE_TOKEN": token}
         cmd = [
             str(args.engine),
             "--port",
@@ -139,13 +139,13 @@ def main() -> int:
             assert proc.stdout
             for line in proc.stdout:
                 lines.append(line.rstrip())
-                if line.strip() == "STEMFORGE_READY":
+                if line.strip() == "AUXIOX_SPLIT_READY":
                     ready.set()
 
         threading.Thread(target=pump, daemon=True).start()
         try:
             if not ready.wait(60):
-                fail("no STEMFORGE_READY within 60 s:\n" + "\n".join(lines[-30:]))
+                fail("no AUXIOX_SPLIT_READY within 60 s:\n" + "\n".join(lines[-30:]))
             print(f"ready in {time.monotonic() - started:.1f}s")
             client = httpx.Client(
                 base_url=f"http://127.0.0.1:{args.port}",

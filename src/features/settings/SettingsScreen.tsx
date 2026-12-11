@@ -128,10 +128,10 @@ export function SettingsScreen() {
   const logsDir =
     shellLogDir ??
     (system?.os.startsWith('macOS')
-      ? '~/Library/Logs/StemForge'
+      ? '~/Library/Logs/com.auxiox.split'
       : system?.os.startsWith('Windows')
-        ? '%LOCALAPPDATA%\\StemForge\\logs'
-        : '~/.local/state/StemForge/logs');
+        ? '%LOCALAPPDATA%\\com.auxiox.split\\logs'
+        : '~/.local/share/com.auxiox.split/logs');
   const openLogs = async () => {
     if (!(await openLogsFolder())) await reveal(logsDir);
   };

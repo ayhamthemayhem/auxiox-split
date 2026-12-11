@@ -1,10 +1,10 @@
-# StemForge — Local Stem Separator: Build Spec for Claude Code
+# Auxiox Split — Local Stem Separator: Build Spec for Claude Code
 
 Dec 9, 2026 · @Ayham
 
 ## Overview
 
-StemForge is a desktop app that splits a song into stems (vocals, drums, bass, guitar, piano, other) entirely on the user's machine, using state-of-the-art RoFormer models. It ships as a native installer for Windows, macOS and Linux, with a React UI in a Tauri shell and a bundled Python engine.
+Auxiox Split is a desktop app that splits a song into stems (vocals, drums, bass, guitar, piano, other) entirely on the user's machine, using state-of-the-art RoFormer models. It ships as a native installer for Windows, macOS and Linux, with a React UI in a Tauri shell and a bundled Python engine.
 
 **How to use this spec with Claude Code:** save this doc as `SPEC.md` in an empty repo, then tell Claude Code: *"Read SPEC.md and implement it milestone by milestone. After each milestone, run the acceptance checks for it and commit."* Each milestone below is sized to be one working session.
 
@@ -46,7 +46,7 @@ The app is a Tauri v2 shell around a React UI and a bundled Python separation en
 
 ## Architecture
 
-&#91;embedded content: StemForge architecture · UI, shell, engine, disk\]
+&#91;embedded content: Auxiox Split architecture · UI, shell, engine, disk\]
 
 On launch the Tauri shell starts the engine with a fresh port and token and hands the token to the UI. From then on, the UI submits jobs over HTTP and receives progress over the WebSocket; only the engine touches models and audio.
 
@@ -87,11 +87,11 @@ Starting model candidates (confirm exact filenames with `audio-separator --list_
 
 ### Ensembling
 
-Implement it in StemForge, not in the library: run each model, resample to 44.1 kHz stereo float32, align lengths, then average waveforms per stem (`mean`; also support `max_spec`/`min_spec` modes later). Write intermediates to the job temp dir so a crash can resume.
+Implement it in Auxiox Split, not in the library: run each model, resample to 44.1 kHz stereo float32, align lengths, then average waveforms per stem (`mean`; also support `max_spec`/`min_spec` modes later). Write intermediates to the job temp dir so a crash can resume.
 
 ### Model cache
 
-- Location: `~/Library/Application Support/StemForge/models` (macOS), `%LOCALAPPDATA%\StemForge\models` (Windows), `~/.local/share/StemForge/models` (Linux).
+- Location: `~/Library/Application Support/Auxiox Split/models` (macOS), `%LOCALAPPDATA%\Auxiox Split\models` (Windows), `~/.local/share/Auxiox Split/models` (Linux).
 - Download on first use with progress, SHA-256 check, resume on interrupt.
 - Settings screen shows each model's size and lets users delete it.
 
@@ -170,7 +170,7 @@ Intel Macs are out of scope: PyTorch no longer ships macOS x86\_64 wheels for cu
 ### Build steps per target
 
 1. `uv sync --frozen` in `engine/`, selecting the torch index for the flavor (CPU or CUDA).
-2. `pyinstaller engine.spec --onedir` → `dist/stemforge-engine/`. Use `--collect-all` for `audio_separator`, `torch`, `onnxruntime`, `mlx*` as needed; exclude test suites to save size.
+2. `pyinstaller engine.spec --onedir` → `dist/auxiox-split-engine/`. Use `--collect-all` for `audio_separator`, `torch`, `onnxruntime`, `mlx*` as needed; exclude test suites to save size.
 3. Smoke test the frozen engine: start it, hit `/health`, separate a 10 s fixture with the 4-stem preset on CPU.
 4. Download a static FFmpeg for the target into `src-tauri/binaries/` (use an LGPL build).
 5. `pnpm tauri build` with the engine folder listed in `bundle.resources`.
@@ -178,8 +178,8 @@ Intel Macs are out of scope: PyTorch no longer ships macOS x86\_64 wheels for cu
 
 ### Engine lifecycle (Rust side)
 
-- On launch: pick a free port, generate a 32-byte token, spawn `<resources>/stemforge-engine/stemforge-engine --port P --token T --data-dir D`.
-- Wait for the line `STEMFORGE_READY` on stdout (timeout 60 s; the first launch is slow while Python unpacks).
+- On launch: pick a free port, generate a 32-byte token, spawn `<resources>/auxiox-split-engine/auxiox-split-engine --port P --token T --data-dir D`.
+- Wait for the line `AUXIOX_SPLIT_READY` on stdout (timeout 60 s; the first launch is slow while Python unpacks).
 - Pipe engine stdout/stderr to a rotating log file in the app's log dir.
 - On quit, crash or window close: terminate the engine. On Windows, attach it to a Job Object so it dies with the parent; on macOS/Linux, kill the process group.
 - If the engine exits unexpectedly, show the Error state and offer a restart.
@@ -202,7 +202,7 @@ Intel Macs are out of scope: PyTorch no longer ships macOS x86\_64 wheels for cu
 A single monorepo holds the UI, the Tauri shell and the engine, so one CI workflow builds everything.
 
 ```
-stemforge/
+auxiox-split/
 ├─ SPEC.md                    # this document
 ├─ CLAUDE.md                  # conventions + commands for Claude Code
 ├─ package.json, pnpm-lock.yaml
@@ -228,7 +228,7 @@ stemforge/
 │  ├─ pyproject.toml, uv.lock
 │  ├─ engine.spec             # PyInstaller
 │  ├─ presets.yaml
-│  ├─ stemforge_engine/
+│  ├─ auxiox_split_engine/
 │  │  ├─ __main__.py          # CLI: --port --token --data-dir
 │  │  ├─ api.py               # FastAPI routes + WS
 │  │  ├─ jobs.py              # queue, cancel, progress
@@ -246,16 +246,16 @@ stemforge/
    └─ release.yml             # matrix build, sign, publish
 ```
 
-`CLAUDE.md` should list the dev commands: `pnpm tauri dev` (UI + shell), `uv run python -m stemforge_engine --port 8765 --token dev` (engine alone), `uv run pytest`, `pnpm test`, `pnpm lint`. In dev, the shell connects to an already-running engine when `STEMFORGE_ENGINE_URL` is set.
+`CLAUDE.md` should list the dev commands: `pnpm tauri dev` (UI + shell), `uv run python -m auxiox_split_engine --port 8765 --token dev` (engine alone), `uv run pytest`, `pnpm test`, `pnpm lint`. In dev, the shell connects to an already-running engine when `AUXIOX_SPLIT_ENGINE_URL` is set.
 
 ## Milestones for Claude Code
 
 Build the engine first and prove separation quality from the command line, then add the UI, then packaging. Each milestone ends with its checks passing and a commit.
 
 1. **M0 – Scaffold.** Monorepo, `CLAUDE.md`, Vite + React + TS + Tailwind + shadcn, Tauri v2 init, `engine/` with uv, lint/format (ESLint, Prettier, Ruff, clippy), `ci.yml`. *Check:* `pnpm tauri dev` opens an empty window; CI is green.
-2. **M1 – Engine CLI.** `devices.py`, `audio_io.py`, `models.py` (download + cache + checksum), `torch_backend.py` wrapping `audio-separator`, and `pipeline.py` with the 4-stem and vocals/instrumental presets. Add the CLI `python -m stemforge_engine separate in.wav --preset vocals`. *Check:* separates a fixture on CPU and on the local GPU; stems sum back to approximately the mix.
+2. **M1 – Engine CLI.** `devices.py`, `audio_io.py`, `models.py` (download + cache + checksum), `torch_backend.py` wrapping `audio-separator`, and `pipeline.py` with the 4-stem and vocals/instrumental presets. Add the CLI `python -m auxiox_split_engine separate in.wav --preset vocals`. *Check:* separates a fixture on CPU and on the local GPU; stems sum back to approximately the mix.
 3. **M2 – Full presets.** BS-RoFormer SW 6-stem, ensembling, the Ultimate pipeline, overlap/TTA options, OOM retry. *Check:* SDR on the fixture set is at least the single-model baseline (see Testing).
-4. **M3 – Engine API.** FastAPI routes, WebSocket events, job queue with cancel, token auth, `STEMFORGE_READY` handshake, OpenAPI → TS types. *Check:* pytest covers job lifecycle incl. cancel; `curl` flow works end to end.
+4. **M3 – Engine API.** FastAPI routes, WebSocket events, job queue with cancel, token auth, `AUXIOX_SPLIT_READY` handshake, OpenAPI → TS types. *Check:* pytest covers job lifecycle incl. cancel; `curl` flow works end to end.
 5. **M4 – Shell + engine lifecycle.** `engine.rs` spawn/health/kill, Tauri commands, log files, restart. *Check:* killing the engine process shows Error and restart recovers; quitting the app leaves no orphan process.
 6. **M5 – UI: Separate + queue.** Drop zone, preset cards, queue with live progress and cancel, engine status pill. *Check:* separate 3 files in a row from the UI.
 7. **M6 – UI: Results, Models, Settings.** Waveforms, solo/mute mixer, reveal in file manager, model manager, settings persistence, first-run onboarding. *Check:* Playwright or WebdriverIO smoke test of the main flow.

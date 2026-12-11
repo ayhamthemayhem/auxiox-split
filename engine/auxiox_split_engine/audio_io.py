@@ -69,7 +69,7 @@ def decode(path: Path, work_dir: Path) -> Audio:
     try:
         proc = subprocess.run(cmd, capture_output=True, text=True)
     except FileNotFoundError as e:
-        raise AudioError("FFmpeg is missing, so audio can't be decoded. Reinstall StemForge.") from e
+        raise AudioError("FFmpeg is missing, so audio can't be decoded. Reinstall Auxiox Split.") from e
     if proc.returncode != 0 or not out.is_file():
         reason = (proc.stderr or "").strip().splitlines()[-1:] or ["unknown error"]
         raise AudioError(f"Couldn't read {path.name}: {reason[0]}")
@@ -116,7 +116,7 @@ FILE_MODE = 0o666 & ~_umask()
 def write(path: Path, samples: np.ndarray, rate: int, fmt: str) -> int:
     """Write one stem atomically; returns its size in bytes."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(prefix=".stemforge-", suffix="." + EXTENSIONS[fmt], dir=path.parent)
+    fd, tmp_name = tempfile.mkstemp(prefix=".auxiox-split-", suffix="." + EXTENSIONS[fmt], dir=path.parent)
     os.close(fd)
     tmp = Path(tmp_name)
     tmp.chmod(FILE_MODE)
@@ -180,5 +180,5 @@ def read(path: Path) -> Audio:
         if data.shape[1] == 1:
             data = np.repeat(data, 2, axis=1)
         return Audio(np.ascontiguousarray(data[:, :2]), int(rate))
-    with tempfile.TemporaryDirectory(prefix="stemforge-read-") as d:
+    with tempfile.TemporaryDirectory(prefix="auxiox-split-read-") as d:
         return decode(path, Path(d))

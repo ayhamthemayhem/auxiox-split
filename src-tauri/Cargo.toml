@@ -1,13 +1,13 @@
 [package]
-name = "stemforge"
+name = "auxiox-split"
 version = "0.1.0"
-description = "StemForge: local stem separation"
+description = "Auxiox Split: local stem separation"
 edition = "2021"
 rust-version = "1.92"
 publish = false
 
 [lib]
-name = "stemforge_lib"
+name = "auxiox_split_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

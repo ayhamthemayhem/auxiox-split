@@ -1,8 +1,8 @@
 import pytest
 import yaml
 
-from stemforge_engine.paths import presets_file
-from stemforge_engine.presets import Catalog, load_catalog
+from auxiox_split_engine.paths import presets_file
+from auxiox_split_engine.presets import Catalog, load_catalog
 
 
 def test_shipped_catalog_is_valid():

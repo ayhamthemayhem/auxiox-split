@@ -13,9 +13,9 @@ import uvicorn
 from .api import create_app
 from .runtime import Runtime
 
-log = logging.getLogger("stemforge_engine")
+log = logging.getLogger("auxiox_split_engine")
 
-READY_LINE = "STEMFORGE_READY"
+READY_LINE = "AUXIOX_SPLIT_READY"
 
 
 class _Server(uvicorn.Server):

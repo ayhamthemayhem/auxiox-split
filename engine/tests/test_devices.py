@@ -1,6 +1,6 @@
 import pytest
 
-from stemforge_engine.devices import DeviceUnavailable, Probe, auto_device, list_devices, resolve
+from auxiox_split_engine.devices import DeviceUnavailable, Probe, auto_device, list_devices, resolve
 
 MAC = Probe(cuda=False, cuda_name=None, cuda_memory=None, mps=True, apple_silicon=True, mlx_installed=False)
 NVIDIA = Probe(

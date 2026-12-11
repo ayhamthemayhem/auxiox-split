@@ -50,7 +50,7 @@
     "dropLabel": "Add songs",
     "dropTitle": "Drop songs here to split them",
     "dropRelease": "Release to add",
-    "dropBody": "MP3, M4A, FLAC or WAV. StemForge reads each file where it is; nothing leaves {machine}.",
+    "dropBody": "MP3, M4A, FLAC or WAV. Auxiox Split reads each file where it is; nothing leaves {machine}.",
     "dropMore": "Drop more songs anywhere in the window.",
     "choose": "Choose files",
     "demo": "Try a demo track",
@@ -174,7 +174,7 @@
     "unverifiedHint": "No licence is confirmed for this community checkpoint. Check its source before using the stems commercially.",
     "noneInstalled": "No models installed yet. They download the first time a preset needs them.",
     "allInstalled": "Every model is installed.",
-    "footnote": "Models download the first time a preset needs them and are never bundled with the app. After that, StemForge separates offline. Each model's licence comes from its source; StemForge records it and doesn't vouch for it.",
+    "footnote": "Models download the first time a preset needs them and are never bundled with the app. After that, Auxiox Split separates offline. Each model's licence comes from its source; Auxiox Split records it and doesn't vouch for it.",
     "colSource": "Source",
     "unavailable": "The model list appears once the engine is running. Restart it from the banner above."
   },
@@ -188,7 +188,7 @@
     "formatHelp": "The sample rate always matches the input.",
     "separation": "Separation",
     "defaultPreset": "Default preset",
-    "defaultPresetHelp": "Selected when you open StemForge.",
+    "defaultPresetHelp": "Selected when you open Auxiox Split.",
     "overlap": "Overlap",
     "overlapHelp": "More overlap means fewer artefacts at chunk edges and proportionally longer runs.",
     "overlapFast": "2 · Fast",
@@ -213,7 +213,7 @@
     "engine": "Separation engine",
     "engineHelp": "Version {version} on {os}.",
     "updates": "Updates",
-    "checkUpdates": "Check for updates when StemForge opens",
+    "checkUpdates": "Check for updates when Auxiox Split opens",
     "checkUpdatesHelp": "Looks up the latest release on GitHub. Nothing about your songs or this Mac is sent.",
     "latest": "Latest version",
     "youHave": "You have {version}."
@@ -223,8 +223,8 @@
     "failed": "Couldn't open {manager}: {reason}"
   },
   "onboarding": {
-    "title": "Set up StemForge on {machine}",
-    "body": "Separation runs locally, so StemForge needs the models for one preset before your first song. After that it works offline.",
+    "title": "Set up Auxiox Split on {machine}",
+    "body": "Separation runs locally, so Auxiox Split needs the models for one preset before your first song. After that it works offline.",
     "detecting": "Checking your hardware…",
     "whyGpu": "Your GPU can run the full pipeline: a dedicated vocal pass, then a six-stem split of everything else.",
     "whyCpu": "Without a supported GPU, Classic 4-stem is the quickest good result and uses the least memory.",
@@ -236,7 +236,7 @@
     "recommendedCpu": "{name}, recommended without a GPU"
   },
   "update": {
-    "title": "StemForge {version} is ready to install",
+    "title": "Auxiox Split {version} is ready to install",
     "subtitle": "You have {current}.",
     "subtitleDated": "You have {current}. Released {date}.",
     "notes": "What's new",
@@ -246,10 +246,10 @@
     "retry": "Try again",
     "later": "Later",
     "skip": "Skip this version",
-    "downloadLabel": "Downloading StemForge {version}",
+    "downloadLabel": "Downloading Auxiox Split {version}",
     "downloading": "Downloading…",
     "progress": "Downloading {received} of {total}",
-    "restarting": "Installed. Restarting StemForge…",
+    "restarting": "Installed. Restarting Auxiox Split…",
     "failed": "The update didn't install: {reason}",
     "checking": "Checking…",
     "checkNow": "Check now",

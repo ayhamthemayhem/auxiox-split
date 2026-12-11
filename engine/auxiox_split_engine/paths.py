@@ -15,16 +15,16 @@ def default_data_dir() -> Path:
     """Per-user data folder. Models live in `<data dir>/models`, as the spec lays out."""
     home = Path.home()
     if sys.platform == "darwin":
-        return home / "Library" / "Application Support" / "StemForge"
+        return home / "Library" / "Application Support" / "Auxiox Split"
     if sys.platform == "win32":
         base = os.environ.get("LOCALAPPDATA") or str(home / "AppData" / "Local")
-        return Path(base) / "StemForge"
+        return Path(base) / "Auxiox Split"
     base = os.environ.get("XDG_DATA_HOME") or str(home / ".local" / "share")
-    return Path(base) / "StemForge"
+    return Path(base) / "Auxiox Split"
 
 
 def default_output_dir() -> Path:
-    return Path.home() / "Music" / "StemForge"
+    return Path.home() / "Music" / "Auxiox Split"
 
 
 def presets_file() -> Path:
@@ -48,9 +48,9 @@ def _target_triple() -> str:
 
 
 def find_ffmpeg(explicit: str | None = None) -> Path | None:
-    """FFmpeg, in order: --ffmpeg, $STEMFORGE_FFMPEG, PATH, then the dev copy in src-tauri/binaries."""
+    """FFmpeg, in order: --ffmpeg, $AUXIOX_SPLIT_FFMPEG, PATH, then the dev copy in src-tauri/binaries."""
     exe = ".exe" if sys.platform == "win32" else ""
-    candidates: list[str | None] = [explicit, os.environ.get("STEMFORGE_FFMPEG"), shutil.which("ffmpeg")]
+    candidates: list[str | None] = [explicit, os.environ.get("AUXIOX_SPLIT_FFMPEG"), shutil.which("ffmpeg")]
     dev = ENGINE_ROOT.parent / "src-tauri" / "binaries" / f"ffmpeg-{_target_triple()}{exe}"
     candidates.append(str(dev))
     for c in candidates:

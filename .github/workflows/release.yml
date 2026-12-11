@@ -1,11 +1,11 @@
 # Push a version tag (scripts/bump-version.sh, then `git tag -a vX.Y.Z -m "<notes>"`, then
-# `git push --follow-tags`) and this builds StemForge for Apple Silicon, signs the update and
+# `git push --follow-tags`) and this builds Auxiox Split for Apple Silicon, signs the update and
 # publishes a GitHub release with the DMG, the update archive and latest.json. Installed apps
 # find it at releases/latest/download/latest.json on their next launch.
 #
 # Repository secrets (Settings > Secrets and variables > Actions):
-#   TAURI_SIGNING_PRIVATE_KEY           contents of ~/.tauri/stemforge-updater.key
-#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  contents of ~/.tauri/stemforge-updater.password
+#   TAURI_SIGNING_PRIVATE_KEY           contents of ~/.tauri/auxiox-split-updater.key
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  contents of ~/.tauri/auxiox-split-updater.password
 # Optional, once there is a Developer ID certificate: see scripts/build-macos.sh.
 name: Release
 
@@ -42,7 +42,7 @@ jobs:
           # Release notes come from the annotated tag's message; they appear in the update prompt.
           git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
           git tag -l --format='%(contents)' "$TAG" | sed -e '/-----BEGIN PGP SIGNATURE-----/,$d' > "$RUNNER_TEMP/notes.md"
-          [[ -s "$RUNNER_TEMP/notes.md" ]] || echo "StemForge $version" > "$RUNNER_TEMP/notes.md"
+          [[ -s "$RUNNER_TEMP/notes.md" ]] || echo "Auxiox Split $version" > "$RUNNER_TEMP/notes.md"
           echo "VERSION=$version" >> "$GITHUB_ENV"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -69,11 +69,11 @@ jobs:
             licenses/FFmpeg.md
           key: ffmpeg-${{ runner.os }}-${{ hashFiles('scripts/build-ffmpeg-macos.sh') }}
 
-      # The smoke test separates with two real models (about 1 GB); keep them between releases.
+      # The smoke test separates with four real models (about 3.3 GB); keep them between releases.
       - name: Model cache for the smoke test
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/Library/Application Support/StemForge/models
+          path: ~/Library/Application Support/Auxiox Split/models
           key: smoke-models-${{ hashFiles('engine/presets.yaml') }}
           restore-keys: smoke-models-
 
@@ -83,7 +83,7 @@ jobs:
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          STEMFORGE_RELEASE_NOTES_FILE: ${{ runner.temp }}/notes.md
+          AUXIOX_SPLIT_RELEASE_NOTES_FILE: ${{ runner.temp }}/notes.md
         run: |
           [[ -n "$TAURI_SIGNING_PRIVATE_KEY" ]] || { echo "::error::add the TAURI_SIGNING_PRIVATE_KEY secret"; exit 1; }
           scripts/build-macos.sh
@@ -94,11 +94,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # A version like 0.2.0-beta.1 is published as a pre-release, which releases/latest skips.
-          flags=(--title "StemForge $VERSION")
+          flags=(--title "Auxiox Split $VERSION")
           [[ "$VERSION" == *-* ]] && flags+=(--prerelease)
           gh release create "$TAG" "${flags[@]}" \
             --notes-file "$RUNNER_TEMP/notes.md" \
-            "release/StemForge_${VERSION}_aarch64.dmg" \
-            "release/StemForge_${VERSION}_aarch64.app.tar.gz" \
-            "release/StemForge_${VERSION}_aarch64.app.tar.gz.sig" \
+            "release/Auxiox-Split_${VERSION}_aarch64.dmg" \
+            "release/Auxiox-Split_${VERSION}_aarch64.app.tar.gz" \
+            "release/Auxiox-Split_${VERSION}_aarch64.app.tar.gz.sig" \
             release/latest.json

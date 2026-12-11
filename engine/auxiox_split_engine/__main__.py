@@ -1,11 +1,11 @@
-"""StemForge engine CLI.
+"""Auxiox Split engine CLI.
 
-python -m stemforge_engine --port 8765 --token dev [--data-dir D]      serve the local API
-    (or set STEMFORGE_ENGINE_TOKEN instead of --token: the shell does, so the token stays out of `ps`)
-python -m stemforge_engine separate in.wav --preset vocals [--out D]   one-off separation
-python -m stemforge_engine download htdemucs-ft | --preset ultimate | --all
-python -m stemforge_engine models                                       list the catalog
-python -m stemforge_engine openapi                                      print the API schema
+python -m auxiox_split_engine --port 8765 --token dev [--data-dir D]      serve the local API
+    (or set AUXIOX_SPLIT_ENGINE_TOKEN instead of --token: the shell does, so the token stays out of `ps`)
+python -m auxiox_split_engine separate in.wav --preset vocals [--out D]   one-off separation
+python -m auxiox_split_engine download htdemucs-ft | --preset ultimate | --all
+python -m auxiox_split_engine models                                       list the catalog
+python -m auxiox_split_engine openapi                                      print the API schema
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
     if not argv or argv[0] not in commands | {"-h", "--help", "--version"}:
         argv.insert(0, "serve")
 
-    parser = argparse.ArgumentParser(prog="stemforge_engine")
+    parser = argparse.ArgumentParser(prog="auxiox_split_engine")
     parser.add_argument("--version", action="version", version=__version__)
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     serve.add_argument(
         "--token",
         default=None,
-        help="Bearer token clients must send (default: $STEMFORGE_ENGINE_TOKEN, kept out of the process list)",
+        help="Bearer token clients must send (default: $AUXIOX_SPLIT_ENGINE_TOKEN, kept out of the process list)",
     )
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument(
@@ -117,9 +117,9 @@ def main(argv: list[str] | None = None) -> int:
     token = ""
     if args.command == "serve":
         # Popped so separation workers don't inherit it.
-        token = args.token or os.environ.pop("STEMFORGE_ENGINE_TOKEN", "")
+        token = args.token or os.environ.pop("AUXIOX_SPLIT_ENGINE_TOKEN", "")
         if not token:
-            parser.error("serve needs --token or STEMFORGE_ENGINE_TOKEN")
+            parser.error("serve needs --token or AUXIOX_SPLIT_ENGINE_TOKEN")
 
     from .runtime import Runtime
 

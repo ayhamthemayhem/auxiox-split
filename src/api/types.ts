@@ -2,7 +2,7 @@
  * Engine API types, generated from the engine's Pydantic models.
  *
  * `schema.d.ts` is `openapi-typescript` output: run `pnpm gen:api` after changing
- * engine/stemforge_engine/schemas.py. This file only gives the generated shapes the names
+ * engine/auxiox_split_engine/schemas.py. This file only gives the generated shapes the names
  * the UI uses; don't hand-edit field types here.
  */
 import type { components } from './schema';

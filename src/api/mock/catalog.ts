@@ -208,13 +208,13 @@ export const MOCK_SYSTEMS: Record<HardwareProfile, SystemInfo> = {
 };
 
 export const DEFAULT_OUTPUT_DIR: Record<HardwareProfile, string> = {
-  mac: '~/Music/StemForge',
-  nvidia: 'C:\\Users\\you\\Music\\StemForge',
-  cpu: '~/Music/StemForge',
+  mac: '~/Music/Auxiox Split',
+  nvidia: 'C:\\Users\\you\\Music\\Auxiox Split',
+  cpu: '~/Music/Auxiox Split',
 };
 
 export const MODEL_CACHE_DIR: Record<HardwareProfile, string> = {
-  mac: '~/Library/Application Support/StemForge/models',
-  nvidia: '%LOCALAPPDATA%\\StemForge\\models',
-  cpu: '~/.local/share/StemForge/models',
+  mac: '~/Library/Application Support/Auxiox Split/models',
+  nvidia: '%LOCALAPPDATA%\\Auxiox Split\\models',
+  cpu: '~/.local/share/Auxiox Split/models',
 };

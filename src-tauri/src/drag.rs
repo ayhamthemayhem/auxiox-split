@@ -32,7 +32,7 @@ mod platform {
         // SAFETY: NSObject has no subclassing requirements and DragSource has no Drop impl.
         #[unsafe(super(NSObject))]
         #[thread_kind = MainThreadOnly]
-        #[name = "StemForgeDragSource"]
+        #[name = "AuxioxSplitDragSource"]
         struct DragSource;
 
         unsafe impl NSObjectProtocol for DragSource {}

@@ -1,5 +1,5 @@
 ---
-name: StemForge
+name: Auxiox Split
 description: Local stem separation, drawn as tempered steel.
 colors:
   ground: "oklch(0.955 0.005 250)"
@@ -203,13 +203,13 @@ components:
     height: "8px"
 ---
 
-# Design System: StemForge
+# Design System: Auxiox Split
 
 ## Overview
 
 **Creative North Star: "Tempered Steel"**
 
-StemForge is drawn as a forge's workbench: a cool blue-black ground of blackened steel (planished, near-white steel in the light theme), a gun-blued rail that stays blued in both themes, and a single pale straw temper colour for whatever you act on or select. Separation is shown as tempering. A job's bar heats through its stages as one continuous straw-hot piece, then splits into one band per stem, and each stem keeps its tempering-scale colour everywhere it appears: the preset picker, the queue, the Results list, the mixer lanes, the waveforms, the volume fills, the wordmark.
+Auxiox Split is drawn as a forge's workbench: a cool blue-black ground of blackened steel (planished, near-white steel in the light theme), a gun-blued rail that stays blued in both themes, and a single pale straw temper colour for whatever you act on or select. Separation is shown as tempering. A job's bar heats through its stages as one continuous straw-hot piece, then splits into one band per stem, and each stem keeps its tempering-scale colour everywhere it appears: the preset picker, the queue, the Results list, the mixer lanes, the waveforms, the volume fills, the wordmark.
 
 The density is a desktop tool's, sized beside a DAW: 14px body, 32px buttons, 76px mixer lanes, tabular figures for every time and size. Structure comes from hairlines and tonal steps between ground, sunk wells and panels. There are no textures, glows, metal gradients, or knobs; the steel is in the colour temperature and the stamped labels, not in rendered material.
 

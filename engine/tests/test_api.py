@@ -5,11 +5,11 @@ import pytest
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from stemforge_engine import runtime as runtime_mod
-from stemforge_engine.api import create_app, openapi_document
-from stemforge_engine.devices import Probe
-from stemforge_engine.models import ModelStore
-from stemforge_engine.runtime import Runtime
+from auxiox_split_engine import runtime as runtime_mod
+from auxiox_split_engine.api import create_app, openapi_document
+from auxiox_split_engine.devices import Probe
+from auxiox_split_engine.models import ModelStore
+from auxiox_split_engine.runtime import Runtime
 
 from .conftest import FakeBackend
 
@@ -207,7 +207,7 @@ def test_queue_survives_a_restart(tmp_path, clip, monkeypatch, all_installed):
     r1 = Runtime(
         data, backend=FakeBackend(), resolve_device=lambda d: "cpu"
     )  # never started: job stays queued
-    from stemforge_engine.schemas import CreateJobRequest
+    from auxiox_split_engine.schemas import CreateJobRequest
 
     job = r1.jobs.create(CreateJobRequest(**body(clip, tmp_path / "out")))
     r2 = Runtime(data, backend=FakeBackend(), resolve_device=lambda d: "cpu")

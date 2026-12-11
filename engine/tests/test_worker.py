@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-from stemforge_engine.models import Cancelled, ModelStore
-from stemforge_engine.paths import expose_ffmpeg, find_ffmpeg, presets_file
-from stemforge_engine.pipeline import PipelineError, RunOptions, Tracker, stages_for
-from stemforge_engine.presets import load_catalog
-from stemforge_engine.worker import ProcessRunner
+from auxiox_split_engine.models import Cancelled, ModelStore
+from auxiox_split_engine.paths import expose_ffmpeg, find_ffmpeg, presets_file
+from auxiox_split_engine.pipeline import PipelineError, RunOptions, Tracker, stages_for
+from auxiox_split_engine.presets import load_catalog
+from auxiox_split_engine.worker import ProcessRunner
 
 
 @pytest.fixture(autouse=True)
@@ -55,7 +55,7 @@ def test_runs_a_job_in_a_child_process(tmp_path, clip):
 
 
 def test_a_finished_child_exits_on_its_own(tmp_path, clip, monkeypatch):
-    from stemforge_engine import worker
+    from auxiox_split_engine import worker
 
     reaped = []
     real = worker._reap

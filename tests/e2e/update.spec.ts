@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test';
 // The launch check against a fake release (?update=1): prompt, download, relaunch, then up to date.
 test('a new release is offered on launch, installs and relaunches', async ({ page }) => {
   await page.addInitScript(() => {
-    if (!localStorage.getItem('stemforge.ui')) localStorage.setItem('stemforge.ui', JSON.stringify({ state: { onboarded: true }, version: 0 }));
+    if (!localStorage.getItem('auxiox-split.ui')) localStorage.setItem('auxiox-split.ui', JSON.stringify({ state: { onboarded: true }, version: 0 }));
   });
   await page.goto('/?boot=0&update=1#/separate');
 
-  const prompt = page.getByRole('dialog', { name: 'StemForge 0.1.1 is ready to install' });
+  const prompt = page.getByRole('dialog', { name: 'Auxiox Split 0.1.1 is ready to install' });
   await expect(prompt).toBeVisible({ timeout: 10_000 });
   await expect(prompt.getByText("What's new")).toBeVisible();
 
@@ -23,10 +23,10 @@ test('a new release is offered on launch, installs and relaunches', async ({ pag
 
 test('"Skip this version" keeps the launch prompt quiet for that release', async ({ page }) => {
   await page.addInitScript(() => {
-    if (!localStorage.getItem('stemforge.ui')) localStorage.setItem('stemforge.ui', JSON.stringify({ state: { onboarded: true }, version: 0 }));
+    if (!localStorage.getItem('auxiox-split.ui')) localStorage.setItem('auxiox-split.ui', JSON.stringify({ state: { onboarded: true }, version: 0 }));
   });
   await page.goto('/?boot=0&update=1#/separate');
-  const prompt = page.getByRole('dialog', { name: 'StemForge 0.1.1 is ready to install' });
+  const prompt = page.getByRole('dialog', { name: 'Auxiox Split 0.1.1 is ready to install' });
   await prompt.getByRole('button', { name: 'Skip this version' }).click();
   await expect(prompt).toBeHidden();
 

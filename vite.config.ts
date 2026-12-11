@@ -9,7 +9,7 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   clearScreen: false,
   server: { port: 1420, strictPort: true },
-  envPrefix: ['VITE_', 'TAURI_ENV_', 'STEMFORGE_'],
+  envPrefix: ['VITE_', 'TAURI_ENV_', 'AUXIOX_SPLIT_'],
   build: { target: 'safari16', sourcemap: true },
   test: { environment: 'jsdom', setupFiles: ['./src/test/setup.ts'], exclude: [...configDefaults.exclude, 'tests/e2e/**'] },
 });

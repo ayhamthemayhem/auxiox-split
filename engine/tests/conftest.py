@@ -10,8 +10,8 @@ import numpy as np
 import pytest
 import soundfile as sf
 
-from stemforge_engine.models import ModelStore
-from stemforge_engine.presets import ModelSpec
+from auxiox_split_engine.models import ModelStore
+from auxiox_split_engine.presets import ModelSpec
 
 
 class FakeBackend:

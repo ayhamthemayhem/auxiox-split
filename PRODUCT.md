@@ -10,7 +10,7 @@ A desktop app: the React UI renders inside a Tauri v2 webview on macOS (Apple Si
 
 ## Stack
 
-Fixed by the build spec (`StemForge — Local Stem Separator Build Spec for Claude Code.md`): React 18 + TypeScript + Vite, Tailwind CSS + shadcn/ui, Zustand + TanStack Query, wavesurfer.js v7, inside a Tauri v2 shell, with a bundled Python 3.11 engine (FastAPI, `audio-separator`, PyTorch). Package managers: pnpm and uv.
+Fixed by the build spec (`Auxiox Split — Local Stem Separator Build Spec for Claude Code.md`): React 18 + TypeScript + Vite, Tailwind CSS + shadcn/ui, Zustand + TanStack Query, wavesurfer.js v7, inside a Tauri v2 shell, with a bundled Python 3.11 engine (FastAPI, `audio-separator`, PyTorch). Package managers: pnpm and uv.
 
 Current build scope (confirmed 2026-12-09): the full UI (Separate, Results, Models, Settings, first-run onboarding) against a typed mock engine that simulates jobs, progress and WebSocket events, runnable in a browser. The Tauri shell and the Python engine replace the mock in later milestones; the API contract in the spec does not change.
 
@@ -23,7 +23,7 @@ Both are technically fluent with audio (sample rates, bit depth, formats) but sh
 
 ## Product Purpose
 
-StemForge splits a song into stems (vocals, drums, bass, guitar, piano, other) entirely on the user's machine using state-of-the-art RoFormer models. Separating a song takes one drag and one click. Success: quality that matches or beats the UVR desktop app with the same models, with no account, no upload, and no terminal.
+Auxiox Split splits a song into stems (vocals, drums, bass, guitar, piano, other) entirely on the user's machine using state-of-the-art RoFormer models. Separating a song takes one drag and one click. Success: quality that matches or beats the UVR desktop app with the same models, with no account, no upload, and no terminal.
 
 ## Positioning
 
@@ -49,7 +49,7 @@ StemForge splits a song into stems (vocals, drums, bass, guitar, piano, other) e
 
 ## Brand Commitments
 
-- Name: StemForge.
+- Name: Auxiox Split.
 - Free public release: others download it, nothing is sold. Each model's license and source are shown in the Models screen; non-commercial model terms are acceptable but must be visible.
 - Must never feel like (user-confirmed, 2026-12-09):
   - **An intimidating pro tool:** knobs and jargon everywhere, the one-click path lost among settings.

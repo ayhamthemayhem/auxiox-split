@@ -3,7 +3,7 @@
  * settings while the engine is starting or has stopped. Never a source of truth:
  * every value is refetched as soon as the engine answers.
  */
-const KEY = 'stemforge.cache.v1';
+const KEY = 'auxiox-split.cache.v1';
 
 function readAll(): Record<string, unknown> {
   try {

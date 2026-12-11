@@ -25,7 +25,7 @@ import {
  * localStorage so the queue survives reloads, as the real engine's does.
  */
 
-const STORE_KEY = 'stemforge.mock.v1';
+const STORE_KEY = 'auxiox-split.mock.v1';
 const TICK_MS = 100;
 
 interface Persisted {
@@ -117,7 +117,7 @@ export class MockEngine implements EngineClient {
     this.ready = true;
     this.crashed = false;
     this.connListeners.forEach((l) => l('open'));
-    this.emit({ type: 'log', level: 'info', message: `StemForge engine ${this.sys.engine_version} ready on ${this.sys.chosen_device}` });
+    this.emit({ type: 'log', level: 'info', message: `Auxiox Split engine ${this.sys.engine_version} ready on ${this.sys.chosen_device}` });
     void this.work();
   }
 

@@ -6,7 +6,7 @@ import { getEngineInfo, isTauri } from '@/platform';
 /**
  * Picks the engine the UI talks to:
  *  1. Inside Tauri: the bundled engine, on the port and token the shell hands over.
- *  2. STEMFORGE_ENGINE_URL set (dev): an engine you started yourself.
+ *  2. AUXIOX_SPLIT_ENGINE_URL set (dev): an engine you started yourself.
  *  3. Otherwise: the in-browser mock. URL flags shape it for development:
  *     ?hw=mac|nvidia|cpu   ?demo=1 (populated session)   ?speed=0.5   ?crash=1   ?boot=0 (ms)
  */
@@ -27,14 +27,14 @@ export const mockOptions = {
 let mock: MockEngine | null = null;
 
 function createClient(): EngineClient {
-  const devUrl = import.meta.env.STEMFORGE_ENGINE_URL as string | undefined;
-  if (devUrl) return new HttpEngineClient(devUrl, (import.meta.env.STEMFORGE_ENGINE_TOKEN as string) ?? 'dev');
+  const devUrl = import.meta.env.AUXIOX_SPLIT_ENGINE_URL as string | undefined;
+  if (devUrl) return new HttpEngineClient(devUrl, (import.meta.env.AUXIOX_SPLIT_ENGINE_TOKEN as string) ?? 'dev');
   if (isTauri()) {
     // The real client is created lazily once the shell reports the port.
     return lazyTauriClient();
   }
   mock = new MockEngine(mockOptions);
-  if (import.meta.env.DEV) (window as unknown as { __stemforge: unknown }).__stemforge = { crash: () => mock?.crash() };
+  if (import.meta.env.DEV) (window as unknown as { __auxioxSplit: unknown }).__auxioxSplit = { crash: () => mock?.crash() };
   return mock;
 }
 

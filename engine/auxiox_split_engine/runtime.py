@@ -22,7 +22,7 @@ from .schemas import Preset, SystemInfo
 from .settings import SettingsStore
 from .worker import ProcessRunner, quiet_known_noise
 
-log = logging.getLogger("stemforge_engine")
+log = logging.getLogger("auxiox_split_engine")
 
 
 def configure_logging() -> None:
@@ -52,7 +52,7 @@ class Runtime:
             expose_ffmpeg(found, data_dir / "bin")
         else:
             log.error(
-                "FFmpeg not found: jobs will fail to read audio. Pass --ffmpeg or set STEMFORGE_FFMPEG."
+                "FFmpeg not found: jobs will fail to read audio. Pass --ffmpeg or set AUXIOX_SPLIT_FFMPEG."
             )
 
         self.presets_path = presets_path or presets_file()

@@ -23,7 +23,7 @@ from typing import Any
 
 import numpy as np
 
-__version__ = "0+stemforge.stub"
+__version__ = "0+auxioxsplit.stub"
 
 # Type names some callers use as dtypes at run time (e.g. np.empty(n, dtype=numba.uint32)).
 uint8, uint16, uint32, uint64 = np.uint8, np.uint16, np.uint32, np.uint64
@@ -48,7 +48,7 @@ def _unavailable(fn: Callable[..., Any]) -> Callable[..., Any]:
     @functools.wraps(fn)
     def missing(*_args: Any, **_kwargs: Any) -> Any:
         raise RuntimeError(
-            f"{fn.__module__}.{fn.__qualname__} needs numba, which this build of StemForge leaves out."
+            f"{fn.__module__}.{fn.__qualname__} needs numba, which this build of Auxiox Split leaves out."
         )
 
     return missing

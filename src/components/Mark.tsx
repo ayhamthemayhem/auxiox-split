@@ -1,4 +1,4 @@
-/** The StemForge mark: one bar, split into four tempering bands. */
+/** The Auxiox Split mark: one bar, split into four tempering bands. */
 export function Mark({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 22 22" aria-hidden>

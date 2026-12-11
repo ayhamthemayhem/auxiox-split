@@ -55,7 +55,7 @@ export const useJobs = create<JobsState>()(
     }),
     {
       // Last-known queue, shown while the engine is starting or stopped.
-      name: 'stemforge.jobs',
+      name: 'auxiox-split.jobs',
       partialize: (s) => ({ byId: s.byId, order: s.order }),
     },
   ),

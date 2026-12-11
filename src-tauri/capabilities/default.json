@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "The main window: core events (incl. file drag-drop), notifications, checking for and installing a signed update, and relaunching after it. Native drag-out of stems is StemForge's own start_drag command. File dialogs, reveal and the engine go through StemForge's own commands.",
+  "description": "The main window: core events (incl. file drag-drop), notifications, checking for and installing a signed update, and relaunching after it. Native drag-out of stems is Auxiox Split's own start_drag command. File dialogs, reveal and the engine go through Auxiox Split's own commands.",
   "windows": [
     "main"
   ],

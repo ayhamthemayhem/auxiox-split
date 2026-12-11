@@ -29,7 +29,7 @@ export function Rail() {
     <nav aria-label={t('nav.label')} className="flex h-full flex-col bg-rail text-rail-ink">
       <div className="flex h-14 items-center gap-2.5 px-5 max-[900px]:justify-center max-[900px]:px-0">
         <Mark />
-        <span className="text-[17px] font-[700] tracking-[-0.01em] [font-stretch:112%] max-[900px]:hidden">StemForge</span>
+        <span className="text-[17px] font-[700] tracking-[-0.01em] [font-stretch:112%] max-[900px]:hidden">Auxiox Split</span>
       </div>
 
       <ul className="mt-3 flex flex-col gap-0.5 px-3 max-[900px]:px-2">

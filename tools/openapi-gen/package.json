@@ -1,5 +1,5 @@
 {
-  "name": "stemforge-openapi-gen",
+  "name": "auxiox-split-openapi-gen",
   "private": true,
   "description": "Isolated so openapi-typescript gets the TypeScript 5 compiler API it needs; the app uses TypeScript 7.",
   "packageManager": "pnpm@12.28.0",

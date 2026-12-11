@@ -57,7 +57,7 @@ ERRORS: dict[int | str, dict[str, Any]] = {
 
 
 def create_app(runtime: Runtime | None, token: str) -> FastAPI:
-    app = FastAPI(title="StemForge engine", version=__version__, docs_url=None, redoc_url=None)
+    app = FastAPI(title="Auxiox Split engine", version=__version__, docs_url=None, redoc_url=None)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=ALLOWED_ORIGINS,

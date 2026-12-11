@@ -1,18 +1,18 @@
-# StemForge — conventions for Claude Code
+# Auxiox Split — conventions for Claude Code
 
-Spec: `StemForge — Local Stem Separator Build Spec for Claude Code.md` (save as `SPEC.md` when the repo is initialised).
+Spec: `SPEC.md`.
 Product context: `PRODUCT.md`. Visual system: `DESIGN.md` (Tempered Steel). Surface direction: `.impeccable/surfaces/src-app-tsx.md`.
 
 ## Where things are
 
 - `engine/` — the Python engine (FastAPI on 127.0.0.1, Python 3.11, deps pinned in `uv.lock`).
-  - `stemforge_engine/schemas.py` is the single source of the API contract.
+  - `auxiox_split_engine/schemas.py` is the single source of the API contract.
   - `presets.yaml` is the model catalog (URLs, sizes, SHA-256) and the preset pipelines.
   - `pipeline.py` runs a preset; `worker.py` runs each job in a spawned child (`ProcessRunner`) so cancel can kill it and a crash stays isolated.
   - `jobs.py` is the single-worker queue, persisted in `jobs.json`; `models.py` handles resumable, verified downloads.
   - `backends/torch_backend.py` wraps audio-separator. `scripts/eval.py` is the quality gate; `scripts/make_fixture.py` builds `fixtures/synth-10s`.
 - `src-tauri/` — the Tauri v2 shell.
-  - `engine.rs` spawns the engine sidecar: a free port, and a token passed in the `STEMFORGE_ENGINE_TOKEN` env var (never argv). Engine logs go to the rotating `engine.log` in the app log dir. The engine runs in its own process group and is stopped on quit; it also exits by itself when the shell dies (`--exit-with-parent`).
+  - `engine.rs` spawns the engine sidecar: a free port, and a token passed in the `AUXIOX_SPLIT_ENGINE_TOKEN` env var (never argv). Engine logs go to the rotating `engine.log` in the app log dir. The engine runs in its own process group and is stopped on quit; it also exits by itself when the shell dies (`--exit-with-parent`).
   - `commands.rs` holds the platform commands; `drag.rs` does native drag-out of stems (macOS, AppKit via objc2).
 - `src/api/`
   - `openapi.json` and `schema.d.ts` are generated (`pnpm gen:api`); `types.ts` aliases them. Never hand-edit the generated files.
@@ -34,17 +34,17 @@ Product context: `PRODUCT.md`. Visual system: `DESIGN.md` (Tempered Steel). Surf
   - `src-tauri/tauri.macos.conf.json` is the macOS-only bundle config: `.app` target, FFmpeg as `externalBin`, minimum macOS 14.
 - `tools/openapi-gen/` — `openapi-typescript` pinned with TypeScript 5. It crashes under the root's TypeScript 7, so it lives here; run `corepack pnpm install --frozen-lockfile` in this folder once.
 
-Engine data lives in `~/Library/Application Support/StemForge/`: models, `jobs.json`, `settings.json`, and `work/` (per-job intermediates, used to resume after a crash). Stems go to `~/Music/StemForge/<track>/` by default.
+Engine data lives in `~/Library/Application Support/Auxiox Split/`: models, `jobs.json`, `settings.json`, and `work/` (per-job intermediates, used to resume after a crash). Stems go to `~/Music/Auxiox Split/<track>/` by default.
 
 ## Commands
 
 - `pnpm dev` — UI on http://localhost:1420 against the mock engine.
   Mock flags: `?demo=1` (populated session), `?hw=mac|nvidia|cpu`, `?speed=0.25`, `?boot=0`, `?crash=1`, `?update=1` (a fake 0.1.1 release for the update prompt).
-- `pnpm tauri dev` — the real app: shell + UI + engine (dev runs `uv run --frozen python -m stemforge_engine` from `engine/`). Needs `cargo` and `uv` on PATH. Stop any other server on port 1420 first.
+- `pnpm tauri dev` — the real app: shell + UI + engine (dev runs `uv run --frozen python -m auxiox_split_engine` from `engine/`). Needs `cargo` and `uv` on PATH. Stop any other server on port 1420 first.
 - UI against an engine you started yourself:
-  1. `cd engine && uv run python -m stemforge_engine --port 8765 --token dev`
-  2. `STEMFORGE_ENGINE_URL=http://127.0.0.1:8765 pnpm dev` (`STEMFORGE_ENGINE_TOKEN` defaults to `dev`)
-- Engine CLI, from `engine/`, with `uv run python -m stemforge_engine …`:
+  1. `cd engine && uv run python -m auxiox_split_engine --port 8765 --token dev`
+  2. `AUXIOX_SPLIT_ENGINE_URL=http://127.0.0.1:8765 pnpm dev` (`AUXIOX_SPLIT_ENGINE_TOKEN` defaults to `dev`)
+- Engine CLI, from `engine/`, with `uv run python -m auxiox_split_engine …`:
   - `separate song.flac --preset vocals [--out D --format flac --device cpu --tta]`
   - `download --preset ultimate | --all | <model-id>…`
   - `models`
@@ -61,9 +61,9 @@ Engine data lives in `~/Library/Application Support/StemForge/`: models, `jobs.j
   3. build the Tauri `.app` with the update endpoint;
   4. copy in the engine with `ditto`, sign inside-out with hardened runtime, and make the DMG;
   5. tar the signed app, sign it with the updater key (`--app-version`), and write `latest.json`.
-  - Ad-hoc signed by default. Set `STEMFORGE_SIGN_IDENTITY` (Developer ID Application) and `STEMFORGE_NOTARY_PROFILE` (a `notarytool store-credentials` profile) to sign, notarize and staple.
-  - The update endpoint is `https://github.com/<owner>/<repo>/releases/latest/download/latest.json`. `<owner>/<repo>` comes from `STEMFORGE_UPDATE_REPO`, else `GITHUB_REPOSITORY`, else the `origin` remote. With no GitHub repo, the build doesn't check for updates. `STEMFORGE_UPDATE_ENDPOINT` overrides it for tests and allows plain http, so never ship such a build.
-  - The update key is `~/.tauri/stemforge-updater.key` plus `.password`, outside the repo; CI gets it from secrets. Its public half is `plugins.updater.pubkey` in `tauri.conf.json`. Losing the private key means installed apps can never update again: keep a backup.
+  - Ad-hoc signed by default. Set `AUXIOX_SPLIT_SIGN_IDENTITY` (Developer ID Application) and `AUXIOX_SPLIT_NOTARY_PROFILE` (a `notarytool store-credentials` profile) to sign, notarize and staple.
+  - The update endpoint is `https://github.com/<owner>/<repo>/releases/latest/download/latest.json`. `<owner>/<repo>` comes from `AUXIOX_SPLIT_UPDATE_REPO`, else `GITHUB_REPOSITORY`, else the `origin` remote. With no GitHub repo, the build doesn't check for updates. `AUXIOX_SPLIT_UPDATE_ENDPOINT` overrides it for tests and allows plain http, so never ship such a build.
+  - The update key is `~/.tauri/auxiox-split-updater.key` plus `.password`, outside the repo; CI gets it from secrets. Its public half is `plugins.updater.pubkey` in `tauri.conf.json`. Losing the private key means installed apps can never update again: keep a backup.
 - `cd engine && uv run python scripts/smoke_frozen.py` — frozen engine only: `/health`, then classic-4 (Demucs) and Ultimate (BS-RoFormer, Mel-Band RoFormer, BS-RoFormer SW) on CPU through the API. It needs htdemucs-ft, bs-roformer-viperx, melband-roformer-big-beta4 and bs-roformer-sw in the model cache, and downloads any that are missing.
 - `cd engine && uv run python scripts/eval.py --preset vocals --tracks <dir> [--baseline eval_baseline.json]` — median SDR, sum-to-mix, runtime. It fails on a > 0.2 dB SDR drop or > 20 % slowdown.
 
@@ -71,7 +71,7 @@ Engine data lives in `~/Library/Application Support/StemForge/`: models, `jobs.j
 
 1. `scripts/bump-version.sh 0.1.1`, then commit.
 2. `git tag -a v0.1.1 -m "<what changed, one line per item>"`. The tag message becomes the release notes and the update prompt's "What's new".
-3. `git push --follow-tags`. The workflow publishes `StemForge_<v>_aarch64.dmg`, `.app.tar.gz`, `.sig` and `latest.json`.
+3. `git push --follow-tags`. The workflow publishes `Auxiox-Split_<v>_aarch64.dmg`, `.app.tar.gz`, `.sig` and `latest.json`.
 4. Installed apps check about 2.5 s after launch (Settings → Updates can turn this off), prompt, download, verify against the built-in key, swap the bundle and relaunch. Queued and running jobs pick up again after the relaunch.
 
 - Repository secrets: `TAURI_SIGNING_PRIVATE_KEY` (the key file's contents) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`.
@@ -82,7 +82,7 @@ Engine data lives in `~/Library/Application Support/StemForge/`: models, `jobs.j
 ## Rules
 
 - The UI never imports model logic; it talks to the engine through `EngineClient` only.
-- The contract changes only in `engine/stemforge_engine/schemas.py`, then `pnpm gen:api`. Ask before changing it.
+- The contract changes only in `engine/auxiox_split_engine/schemas.py`, then `pnpm gen:api`. Ask before changing it.
 - No network calls except model downloads and update checks. Fonts are bundled (`@fontsource-variable/archivo`).
 - Colours come from tokens in `src/styles/index.css`; stems use `stemColor()`; straw is the only action/selection colour; `--heat` is progress.
 - Cancel must land within ~2 s: the job's child process gets 1 s to stop cleanly, then it is killed.

@@ -24,7 +24,7 @@ export interface Pending {
 /** Thrown when this build has no update endpoint (a dev build, or no git remote at build time). */
 export class UpdatesNotConfigured extends Error {}
 
-const MOCK_FLAG = 'stemforge.mock-updated';
+const MOCK_FLAG = 'auxiox-split.mock-updated';
 const mockUpdate = () => typeof location !== 'undefined' && new URLSearchParams(location.search).has('update');
 
 export const updatesSupported = () => isTauri() || mockUpdate();

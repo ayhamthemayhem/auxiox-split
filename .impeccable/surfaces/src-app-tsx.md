@@ -5,7 +5,7 @@ primary_target: "src/App.tsx"
 related_targets: ["src/features"]
 ---
 
-# StemForge app UI
+# Auxiox Split app UI
 
 Scope: the whole app window (Separate, Results, Models, Settings, first-run onboarding, engine states). Mode: Operate.
 
